@@ -1,0 +1,16 @@
+{
+  "id": 704,
+  "title": "Binary Search",
+  "slug": "binary-search",
+  "difficulty": "Easy",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Binary search",
+  "leetcodeUrl": "https://leetcode.com/problems/binary-search/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Comparing with the middle throws away half the range each step: log n steps instead of n.",
+    "optimal": "A loop updates lo and hi in place, so the halving needs no call stack: O(1) space."
+  }
+}

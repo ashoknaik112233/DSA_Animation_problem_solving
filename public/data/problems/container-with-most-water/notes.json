@@ -1,0 +1,20 @@
+{
+  "brute": {
+    "10": "Every partner to the right of i.",
+    "11": "Width \u00d7 the shorter plank.",
+    "12": "Keep the largest area seen."
+  },
+  "better": {
+    "10": "Scan partners from the widest inward.",
+    "11": "Upper bound cannot beat best \u2013 stop this row.",
+    "13": "Real area for this pair."
+  },
+  "optimal": {
+    "7": "Start with the widest container.",
+    "10": "Width \u00d7 shorter side.",
+    "11": "Record the best so far.",
+    "12": "The shorter side limits the area\u2026",
+    "13": "\u2026so move it, hoping for a taller plank.",
+    "15": "Right side is shorter (or equal): move it."
+  }
+}

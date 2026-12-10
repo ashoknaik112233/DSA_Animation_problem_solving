@@ -1,0 +1,19 @@
+{
+  "brute": {
+    "7": "Each group is a list of words.",
+    "10": "Look for a group this word belongs to.",
+    "11": "Anagram check against the group\u2019s first word.",
+    "16": "No match: start a new group."
+  },
+  "better": {
+    "9": "Signature: letters in sorted order.",
+    "10": "First word with this signature.",
+    "12": "Drop the word into its pile."
+  },
+  "optimal": {
+    "9": "One counter per letter a\u2013z.",
+    "11": "Count this letter.",
+    "12": "Tuples are hashable, lists are not.",
+    "13": "Create the pile if needed and add the word."
+  }
+}

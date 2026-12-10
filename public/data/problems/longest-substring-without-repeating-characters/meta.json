@@ -1,0 +1,17 @@
+{
+  "id": 3,
+  "title": "Longest Substring Without Repeating Characters",
+  "slug": "longest-substring-without-repeating-characters",
+  "difficulty": "Medium",
+  "topics": [
+    "sliding-window",
+    "arrays-hashing"
+  ],
+  "pattern": "Sliding window + last index",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A sliding window reuses the previous window instead of rechecking every substring from scratch.",
+    "optimal": "Storing each character’s last index lets left jump past the repeat in one step instead of crawling."
+  }
+}

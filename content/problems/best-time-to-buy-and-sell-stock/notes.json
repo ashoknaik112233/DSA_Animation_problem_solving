@@ -1,0 +1,18 @@
+{
+  "brute": {
+    "9": "Buy on day i\u2026",
+    "10": "\u2026and sell on any later day j.",
+    "11": "Profit of this trade.",
+    "13": "New best trade."
+  },
+  "better": {
+    "8": "best_after[i] = highest price after day i.",
+    "10": "Fill it right to left.",
+    "13": "Best sale for a purchase on day i."
+  },
+  "optimal": {
+    "7": "Cheapest price seen so far.",
+    "10": "Try selling today at the cheapest earlier price.",
+    "11": "Today may be the new cheapest day."
+  }
+}

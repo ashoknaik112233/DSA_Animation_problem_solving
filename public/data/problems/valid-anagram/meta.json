@@ -1,0 +1,16 @@
+{
+  "id": 242,
+  "title": "Valid Anagram",
+  "slug": "valid-anagram",
+  "difficulty": "Easy",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Frequency counting",
+  "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Sorting turns the question into one equality check instead of searching t for every letter.",
+    "optimal": "Counting letters touches each character once – no sorting at all, and only 26 counters."
+  }
+}

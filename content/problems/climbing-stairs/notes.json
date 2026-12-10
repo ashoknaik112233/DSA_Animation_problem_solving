@@ -1,0 +1,17 @@
+{
+  "brute": {
+    "8": "Base case: one way to stand on step 0 or 1.",
+    "10": "Last move was a 1-step or a 2-step.",
+    "12": "Start the recursion at the top step."
+  },
+  "better": {
+    "7": "k \u2192 number of ways, filled as we go.",
+    "12": "Already solved: reuse it.",
+    "14": "Solve once and remember."
+  },
+  "optimal": {
+    "7": "ways(0) and ways(1).",
+    "8": "Build up one step at a time.",
+    "9": "Slide the window: new = sum of the last two."
+  }
+}

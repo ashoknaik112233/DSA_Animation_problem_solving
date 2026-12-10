@@ -4,9 +4,9 @@
     "name": "Arrays & Hashing",
     "blurb": "Count, look up and group in O(1) with hash maps and sets.",
     "order": 0,
-    "count": 9,
-    "contentCount": 0,
-    "coreCount": 9
+    "count": 11,
+    "contentCount": 8,
+    "coreCount": 11
   },
   {
     "slug": "two-pointers",
@@ -14,7 +14,7 @@
     "blurb": "Walk inward or side by side to avoid nested loops.",
     "order": 1,
     "count": 5,
-    "contentCount": 0,
+    "contentCount": 3,
     "coreCount": 5
   },
   {
@@ -23,7 +23,7 @@
     "blurb": "Grow and shrink a window instead of re-scanning.",
     "order": 2,
     "count": 6,
-    "contentCount": 0,
+    "contentCount": 2,
     "coreCount": 6
   },
   {
@@ -32,7 +32,7 @@
     "blurb": "Last in, first out: matching, monotonic order, undo.",
     "order": 3,
     "count": 7,
-    "contentCount": 0,
+    "contentCount": 1,
     "coreCount": 7
   },
   {
@@ -41,7 +41,7 @@
     "blurb": "Halve the search space every step.",
     "order": 4,
     "count": 7,
-    "contentCount": 0,
+    "contentCount": 1,
     "coreCount": 7
   },
   {
@@ -76,9 +76,9 @@
     "name": "Heap",
     "blurb": "Always know the smallest or largest so far.",
     "order": 8,
-    "count": 7,
-    "contentCount": 0,
-    "coreCount": 7
+    "count": 8,
+    "contentCount": 1,
+    "coreCount": 8
   },
   {
     "slug": "backtracking",
@@ -103,9 +103,9 @@
     "name": "Dynamic Programming",
     "blurb": "Reuse answers to smaller subproblems.",
     "order": 11,
-    "count": 23,
-    "contentCount": 0,
-    "coreCount": 23
+    "count": 25,
+    "contentCount": 3,
+    "coreCount": 25
   },
   {
     "slug": "greedy",
@@ -113,7 +113,7 @@
     "blurb": "Take the locally best step and prove it is safe.",
     "order": 12,
     "count": 8,
-    "contentCount": 0,
+    "contentCount": 1,
     "coreCount": 8
   },
   {

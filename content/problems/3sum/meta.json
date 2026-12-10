@@ -1,0 +1,17 @@
+{
+  "id": 15,
+  "title": "3Sum",
+  "slug": "3sum",
+  "difficulty": "Medium",
+  "topics": [
+    "two-pointers",
+    "arrays-hashing"
+  ],
+  "pattern": "Sort + two pointers",
+  "leetcodeUrl": "https://leetcode.com/problems/3sum/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Fixing one value and using a hash set for the other two turns the innermost loop into an O(1) lookup.",
+    "optimal": "Sorting lets two pointers find pairs and skip duplicates directly, so no hash sets or dedupe set are needed."
+  }
+}

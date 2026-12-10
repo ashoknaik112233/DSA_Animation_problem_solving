@@ -1,0 +1,18 @@
+{
+  "brute": {
+    "8": "Pick the first value of a pair.",
+    "9": "Compare it with every later value.",
+    "10": "Equal values = a duplicate."
+  },
+  "better": {
+    "7": "Sorting puts equal values side by side.",
+    "8": "Walk through neighbouring pairs.",
+    "9": "Neighbours equal \u2192 duplicate found."
+  },
+  "optimal": {
+    "7": "Values met so far.",
+    "9": "O(1) membership test.",
+    "10": "Second sighting of the same value.",
+    "11": "First sighting: remember it."
+  }
+}

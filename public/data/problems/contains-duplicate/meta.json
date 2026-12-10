@@ -1,0 +1,16 @@
+{
+  "id": 217,
+  "title": "Contains Duplicate",
+  "slug": "contains-duplicate",
+  "difficulty": "Easy",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Hash set membership",
+  "leetcodeUrl": "https://leetcode.com/problems/contains-duplicate/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "After sorting, duplicates are neighbours, so one linear pass replaces checking every pair.",
+    "optimal": "A set remembers everything seen in O(1) per lookup, so no sort is needed and we can stop at the first repeat."
+  }
+}

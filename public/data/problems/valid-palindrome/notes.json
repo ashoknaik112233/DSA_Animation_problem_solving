@@ -1,0 +1,21 @@
+{
+  "brute": {
+    "9": "Keep letters and digits only.",
+    "10": "Lowercase so A equals a.",
+    "13": "Build a reversed copy, back to front.",
+    "15": "Any difference breaks the mirror."
+  },
+  "better": {
+    "7": "Cleaned, lowercased characters.",
+    "8": "Pointers at both ends.",
+    "10": "Mirror characters must match.",
+    "12": "Move both pointers inward."
+  },
+  "optimal": {
+    "7": "Pointers on the raw string.",
+    "9": "Symbol on the left: skip it.",
+    "11": "Symbol on the right: skip it.",
+    "13": "Two real characters that differ.",
+    "10": "They match: step inward."
+  }
+}

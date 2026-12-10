@@ -1,0 +1,16 @@
+{
+  "id": 238,
+  "title": "Product of Array Except Self",
+  "slug": "product-of-array-except-self",
+  "difficulty": "Medium",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Prefix and suffix products",
+  "leetcodeUrl": "https://leetcode.com/problems/product-of-array-except-self/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Precomputed prefix and suffix products turn each answer into one multiplication instead of a full loop.",
+    "optimal": "The output array doubles as the prefix table and a single running variable replaces the suffix table."
+  }
+}

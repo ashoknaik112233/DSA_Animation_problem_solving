@@ -1,0 +1,22 @@
+{
+  "brute": {
+    "9": "Substring start.",
+    "10": "Substring end.",
+    "13": "Scan the substring for a repeat.",
+    "14": "Repeat found: this substring fails.",
+    "19": "All distinct: a candidate length."
+  },
+  "better": {
+    "7": "Characters inside the window [left, right].",
+    "11": "New character clashes with the window\u2026",
+    "12": "\u2026so drop from the left until it does not.",
+    "14": "Extend the window to the right.",
+    "15": "Width of the current valid window."
+  },
+  "optimal": {
+    "7": "character \u2192 index where it was last seen.",
+    "12": "Jump past the earlier copy (never move backwards).",
+    "13": "Update the last position of ch.",
+    "14": "Width of the current window."
+  }
+}

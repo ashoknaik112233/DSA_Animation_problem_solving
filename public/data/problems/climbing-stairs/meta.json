@@ -1,0 +1,16 @@
+{
+  "id": 70,
+  "title": "Climbing Stairs",
+  "slug": "climbing-stairs",
+  "difficulty": "Easy",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "1-D DP (Fibonacci)",
+  "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "The memo stores each ways(k) once, collapsing the exponential call tree into a single chain of n calls.",
+    "optimal": "Only the last two answers are ever needed, so two variables replace the memo and the recursion."
+  }
+}

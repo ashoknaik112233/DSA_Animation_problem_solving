@@ -1,0 +1,17 @@
+{
+  "id": 53,
+  "title": "Maximum Subarray",
+  "slug": "maximum-subarray",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy",
+    "dp"
+  ],
+  "pattern": "Kadane’s algorithm",
+  "leetcodeUrl": "https://leetcode.com/problems/maximum-subarray/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A running sum gives each new slice’s total in O(1) instead of re-adding it from scratch.",
+    "optimal": "Only the best slice ending at the previous position matters, so a single pass replaces the pair of loops."
+  }
+}

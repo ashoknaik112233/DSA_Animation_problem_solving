@@ -1,0 +1,18 @@
+{
+  "brute": {
+    "9": "Build the answer for position i.",
+    "10": "Multiply in every other value.",
+    "11": "Skip the value at position i itself."
+  },
+  "better": {
+    "11": "Product of everything left of i.",
+    "13": "Product of everything right of i.",
+    "16": "Left part \u00d7 right part."
+  },
+  "optimal": {
+    "10": "First pass: store left products in the output.",
+    "11": "Product of everything to the right (none yet).",
+    "13": "Combine left product with right product.",
+    "14": "Include nums[i] for the positions further left."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 20,
+  "title": "Valid Parentheses",
+  "slug": "valid-parentheses",
+  "difficulty": "Easy",
+  "topics": [
+    "stack"
+  ],
+  "pattern": "Stack matching",
+  "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A stack checks each bracket once instead of rescanning the whole string after every deletion round.",
+    "optimal": "Pushing the expected closer makes each check a single comparison, and odd lengths fail before any work."
+  }
+}

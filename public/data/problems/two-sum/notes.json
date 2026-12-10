@@ -1,0 +1,22 @@
+{
+  "brute": {
+    "8": "Fix the first position of the pair.",
+    "9": "Try every later position as the partner.",
+    "10": "Do these two values hit the target?",
+    "11": "Found the only valid pair."
+  },
+  "better": {
+    "7": "Sort positions by value, keeping original indices.",
+    "8": "Start at the smallest and largest values.",
+    "10": "Sum of the two current candidates.",
+    "14": "Too small: move to a bigger value.",
+    "16": "Too big: move to a smaller value."
+  },
+  "optimal": {
+    "7": "value \u2192 index for everything to the left.",
+    "9": "The partner value x is waiting for.",
+    "10": "O(1) check: did the partner appear earlier?",
+    "11": "Partner found: return both positions.",
+    "12": "Remember x only after checking, so x never pairs with itself."
+  }
+}

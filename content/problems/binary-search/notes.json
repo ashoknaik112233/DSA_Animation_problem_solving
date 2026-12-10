@@ -1,0 +1,19 @@
+{
+  "brute": {
+    "7": "Check every position in order.",
+    "8": "Found it."
+  },
+  "better": {
+    "8": "Empty range: target is not there.",
+    "10": "Middle of the current range.",
+    "14": "Target is bigger: search the right half.",
+    "15": "Target is smaller: search the left half."
+  },
+  "optimal": {
+    "7": "The whole list is still possible.",
+    "8": "Range is non-empty.",
+    "9": "Middle index (overflow-safe form).",
+    "13": "Discard the left half.",
+    "15": "Discard the right half."
+  }
+}

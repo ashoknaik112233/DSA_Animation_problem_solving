@@ -1,0 +1,24 @@
+{
+  "brute": {
+    "9": "First index of the triple.",
+    "11": "Third index \u2013 every combination is tried.",
+    "12": "Does this triple cancel out?",
+    "13": "Sorted tuple in a set removes repeats."
+  },
+  "better": {
+    "10": "Values seen after i, for this Two Sum.",
+    "12": "Third value that would make the sum zero.",
+    "13": "O(1): was that value already seen?",
+    "15": "Make nums[j] available as a partner."
+  },
+  "optimal": {
+    "7": "Sorting makes two pointers and duplicate skipping possible.",
+    "11": "Three positives can never sum to zero.",
+    "13": "Same first value as before \u2013 skip duplicate work.",
+    "17": "Sum of the current candidate triple.",
+    "19": "Sum too small: need a bigger value.",
+    "21": "Sum too big: need a smaller value.",
+    "23": "Found a zero-sum triple.",
+    "26": "Skip equal values so the triple is not repeated."
+  }
+}

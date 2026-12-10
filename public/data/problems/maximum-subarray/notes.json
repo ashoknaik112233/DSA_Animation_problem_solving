@@ -1,0 +1,18 @@
+{
+  "brute": {
+    "9": "Slice start.",
+    "10": "Slice end.",
+    "12": "Add the slice up from scratch.",
+    "14": "Keep the largest total."
+  },
+  "better": {
+    "10": "Running sum for slices starting at i.",
+    "12": "Extend the slice by one value.",
+    "13": "Every prefix of the run is a candidate."
+  },
+  "optimal": {
+    "7": "Start with the first value (handles all-negative input).",
+    "9": "Extend the run, or start fresh at x if the run hurts.",
+    "10": "Best run seen anywhere so far."
+  }
+}

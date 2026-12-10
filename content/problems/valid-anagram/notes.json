@@ -1,0 +1,21 @@
+{
+  "brute": {
+    "9": "Marks letters of t already paired up.",
+    "10": "Each letter of s needs a partner in t.",
+    "13": "An unused equal letter in t?",
+    "14": "Claim it so it is not reused.",
+    "17": "No partner left \u2192 not an anagram."
+  },
+  "better": {
+    "9": "Canonical order of s\u2019s letters.",
+    "10": "Canonical order of t\u2019s letters.",
+    "11": "Same multiset \u21d4 same sorted list."
+  },
+  "optimal": {
+    "7": "Different lengths can never match.",
+    "9": "letter \u2192 how many still unmatched.",
+    "11": "Add one for each letter of s.",
+    "13": "t uses a letter s does not have (enough of).",
+    "15": "Use up one matching letter."
+  }
+}

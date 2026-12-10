@@ -1,0 +1,17 @@
+{
+  "id": 121,
+  "title": "Best Time to Buy and Sell Stock",
+  "slug": "best-time-to-buy-and-sell-stock",
+  "difficulty": "Easy",
+  "topics": [
+    "sliding-window",
+    "dp"
+  ],
+  "pattern": "Running minimum",
+  "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Precomputing the highest later price gives every buy day its best sale in O(1), removing the inner loop.",
+    "optimal": "Tracking the lowest price so far in one variable replaces the helper array: one pass, O(1) space."
+  }
+}

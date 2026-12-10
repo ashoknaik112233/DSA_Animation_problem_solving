@@ -1,0 +1,23 @@
+{
+  "brute": {
+    "8": "Keep going while a round deletes something.",
+    "10": "Delete every adjacent matching pair.",
+    "11": "Did this round remove anything?",
+    "12": "Valid exactly when everything was deleted."
+  },
+  "better": {
+    "7": "Open brackets waiting to be closed.",
+    "10": "Opening bracket: push it.",
+    "12": "A closer with nothing open \u2192 invalid.",
+    "14": "Most recently opened bracket.",
+    "15": "Types must match.",
+    "21": "Valid only if nothing is left open."
+  },
+  "optimal": {
+    "7": "Odd length can never balance.",
+    "9": "opener \u2192 the closer it needs.",
+    "13": "Push the bracket we expect to see later.",
+    "14": "Empty stack or wrong closer \u2192 invalid.",
+    "16": "Everything opened must be closed."
+  }
+}

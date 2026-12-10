@@ -1,0 +1,16 @@
+{
+  "id": 49,
+  "title": "Group Anagrams",
+  "slug": "group-anagrams",
+  "difficulty": "Medium",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Hash map with canonical key",
+  "leetcodeUrl": "https://leetcode.com/problems/group-anagrams/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A dictionary keyed by the sorted word finds the right group in O(1) instead of comparing with every group.",
+    "optimal": "A 26-count signature is built in O(k) per word, removing the O(k log k) sort."
+  }
+}

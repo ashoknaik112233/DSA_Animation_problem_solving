@@ -1,0 +1,17 @@
+{
+  "id": 347,
+  "title": "Top K Frequent Elements",
+  "slug": "top-k-frequent-elements",
+  "difficulty": "Medium",
+  "topics": [
+    "arrays-hashing",
+    "heap"
+  ],
+  "pattern": "Bucket sort by frequency",
+  "leetcodeUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "One dictionary pass counts everything; then we sort only the distinct values instead of rescanning the list for each.",
+    "optimal": "Counts never exceed n, so buckets indexed by count replace the sort with a linear walk."
+  }
+}

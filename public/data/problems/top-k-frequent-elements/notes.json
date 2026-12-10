@@ -1,0 +1,21 @@
+{
+  "brute": {
+    "10": "Already counted this value.",
+    "13": "Rescan the whole list to count x.",
+    "19": "Select the most frequent value k times.",
+    "22": "Track the largest remaining count.",
+    "25": "Mark as taken so it is not picked again."
+  },
+  "better": {
+    "9": "One pass to count every value.",
+    "10": "Order distinct values by count, highest first.",
+    "11": "The first k are the answer."
+  },
+  "optimal": {
+    "9": "Count every value.",
+    "10": "buckets[c] = values seen exactly c times.",
+    "12": "File the value under its count.",
+    "14": "Walk from the highest possible count down.",
+    "17": "Collected k values \u2013 done."
+  }
+}

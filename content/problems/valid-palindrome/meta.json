@@ -1,0 +1,16 @@
+{
+  "id": 125,
+  "title": "Valid Palindrome",
+  "slug": "valid-palindrome",
+  "difficulty": "Easy",
+  "topics": [
+    "two-pointers"
+  ],
+  "pattern": "Two pointers from both ends",
+  "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Comparing from both ends needs only one cleaned copy and stops at the first mismatch.",
+    "optimal": "Skipping symbols on the fly removes the cleaned copy too: O(1) extra space."
+  }
+}

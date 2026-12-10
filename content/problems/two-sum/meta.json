@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "title": "Two Sum",
+  "slug": "two-sum",
+  "difficulty": "Easy",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Hash map lookup",
+  "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Sorting once lets two pointers skip whole groups of pairs instead of testing all n² of them.",
+    "optimal": "A hash map answers “have I seen target − x?” in O(1), so one pass is enough and no sort is needed."
+  }
+}
