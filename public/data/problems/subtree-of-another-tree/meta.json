@@ -1,0 +1,16 @@
+{
+  "id": 572,
+  "title": "Subtree of Another Tree",
+  "slug": "subtree-of-another-tree",
+  "difficulty": "Easy",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Serialise + substring search",
+  "leetcodeUrl": "https://leetcode.com/problems/subtree-of-another-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Turning both trees into marker strings replaces a full tree comparison at every node with one substring search.",
+    "optimal": "KMP finds the pattern string in linear time, so the whole check is O(m + n) even in the worst case."
+  }
+}

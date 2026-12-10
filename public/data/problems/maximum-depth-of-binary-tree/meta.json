@@ -1,0 +1,16 @@
+{
+  "id": 104,
+  "title": "Maximum Depth of Binary Tree",
+  "slug": "maximum-depth-of-binary-tree",
+  "difficulty": "Easy",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Depth = 1 + deeper child",
+  "leetcodeUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Counting levels with a queue avoids storing a copy of every root-to-leaf path.",
+    "optimal": "Recursion keeps only the current path on the call stack: O(h) memory instead of a whole level."
+  }
+}

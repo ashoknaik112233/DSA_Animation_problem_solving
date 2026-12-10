@@ -1,0 +1,16 @@
+{
+  "id": 226,
+  "title": "Invert Binary Tree",
+  "slug": "invert-binary-tree",
+  "difficulty": "Easy",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Swap children everywhere",
+  "leetcodeUrl": "https://leetcode.com/problems/invert-binary-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Swapping children in place with a queue avoids building a whole second tree.",
+    "optimal": "Recursion swaps in place using only the depth of the tree as stack space, instead of a queue as wide as a level."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 1448,
+  "title": "Count Good Nodes in Binary Tree",
+  "slug": "count-good-nodes-in-binary-tree",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "DFS with the path maximum",
+  "leetcodeUrl": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Carrying the largest value seen so far replaces copying and scanning the whole path at every node.",
+    "optimal": "Depth-first recursion holds only the current path, so memory is O(h) instead of a whole level of the tree."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 98,
+  "title": "Validate Binary Search Tree",
+  "slug": "validate-binary-search-tree",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "DFS with value bounds",
+  "leetcodeUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "An in-order walk of a valid search tree is sorted, so one walk plus one scan replaces comparing each node with its whole subtree.",
+    "optimal": "Passing the allowed (low, high) range down the tree checks every node once with no list of values."
+  }
+}

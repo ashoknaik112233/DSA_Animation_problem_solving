@@ -1,0 +1,16 @@
+{
+  "id": 230,
+  "title": "Kth Smallest Element in a BST",
+  "slug": "kth-smallest-element-in-a-bst",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "In-order traversal with early stop",
+  "leetcodeUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "An in-order walk already produces sorted values, so no separate sort is needed.",
+    "optimal": "An iterative in-order walk stops at the k-th value instead of visiting the entire tree."
+  }
+}

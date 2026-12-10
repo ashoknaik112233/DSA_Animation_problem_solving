@@ -1,0 +1,16 @@
+{
+  "id": 235,
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "BST split point",
+  "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "The search-tree order says which side both values are on, so only one path from the root is walked instead of the whole tree.",
+    "optimal": "The same walk as a loop needs no call stack at all: O(1) space."
+  }
+}

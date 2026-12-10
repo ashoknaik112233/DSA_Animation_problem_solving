@@ -1,0 +1,16 @@
+{
+  "id": 543,
+  "title": "Diameter of Binary Tree",
+  "slug": "diameter-of-binary-tree",
+  "difficulty": "Easy",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Height DFS with a global best",
+  "leetcodeUrl": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Caching each subtree's height means it is computed once instead of again for every ancestor.",
+    "optimal": "One post-order pass returns heights and updates the best diameter at the same time, with no cache at all."
+  }
+}

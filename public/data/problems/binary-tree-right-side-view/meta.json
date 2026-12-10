@@ -1,0 +1,16 @@
+{
+  "id": 199,
+  "title": "Binary Tree Right Side View",
+  "slug": "binary-tree-right-side-view",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Last node per level",
+  "leetcodeUrl": "https://leetcode.com/problems/binary-tree-right-side-view/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "One BFS builds all levels at once instead of a separate walk per depth.",
+    "optimal": "A right-first DFS sees each level's rightmost node first, so it only stores one value per level and no full level lists."
+  }
+}

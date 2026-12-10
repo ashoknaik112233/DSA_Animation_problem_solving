@@ -1,0 +1,16 @@
+{
+  "id": 105,
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Root from preorder, split by inorder",
+  "leetcodeUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A value → index map finds the root inside the in-order list in O(1), and index bounds avoid copying slices.",
+    "optimal": "Building with a 'stop value' instead of a map uses the in-order list as a moving pointer: no dictionary at all."
+  }
+}

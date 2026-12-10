@@ -1,0 +1,16 @@
+{
+  "id": 297,
+  "title": "Serialize and Deserialize Binary Tree",
+  "slug": "serialize-and-deserialize-binary-tree",
+  "difficulty": "Hard",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Pre-order with null markers",
+  "leetcodeUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A flat token list with '#' markers is read with an index, instead of slicing nested strings again and again.",
+    "optimal": "Level-order encoding with a queue rebuilds the tree without recursion, so very deep trees cannot overflow the stack."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 102,
+  "title": "Binary Tree Level Order Traversal",
+  "slug": "binary-tree-level-order-traversal",
+  "difficulty": "Medium",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "BFS by level",
+  "leetcodeUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Passing the depth along in one DFS fills every level in a single pass instead of one full walk per level.",
+    "optimal": "A queue visits nodes in level order naturally, with no recursion and no depth bookkeeping."
+  }
+}

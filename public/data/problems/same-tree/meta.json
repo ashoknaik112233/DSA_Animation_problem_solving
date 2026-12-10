@@ -1,0 +1,16 @@
+{
+  "id": 100,
+  "title": "Same Tree",
+  "slug": "same-tree",
+  "difficulty": "Easy",
+  "topics": [
+    "trees"
+  ],
+  "pattern": "Parallel traversal",
+  "leetcodeUrl": "https://leetcode.com/problems/same-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Walking both trees side by side stops at the first difference instead of serialising both trees completely.",
+    "optimal": "Recursion compares node pairs directly with no explicit stack of pairs to manage."
+  }
+}
