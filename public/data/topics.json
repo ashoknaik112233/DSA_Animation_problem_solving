@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "arrays-hashing",
+    "name": "Arrays & Hashing",
+    "blurb": "Count, look up and group in O(1) with hash maps and sets.",
+    "order": 0,
+    "count": 9,
+    "contentCount": 0,
+    "coreCount": 9
+  },
+  {
+    "slug": "two-pointers",
+    "name": "Two Pointers",
+    "blurb": "Walk inward or side by side to avoid nested loops.",
+    "order": 1,
+    "count": 5,
+    "contentCount": 0,
+    "coreCount": 5
+  },
+  {
+    "slug": "sliding-window",
+    "name": "Sliding Window",
+    "blurb": "Grow and shrink a window instead of re-scanning.",
+    "order": 2,
+    "count": 6,
+    "contentCount": 0,
+    "coreCount": 6
+  },
+  {
+    "slug": "stack",
+    "name": "Stack",
+    "blurb": "Last in, first out: matching, monotonic order, undo.",
+    "order": 3,
+    "count": 7,
+    "contentCount": 0,
+    "coreCount": 7
+  },
+  {
+    "slug": "binary-search",
+    "name": "Binary Search",
+    "blurb": "Halve the search space every step.",
+    "order": 4,
+    "count": 7,
+    "contentCount": 0,
+    "coreCount": 7
+  },
+  {
+    "slug": "linked-list",
+    "name": "Linked List",
+    "blurb": "Rewire pointers; fast and slow runners.",
+    "order": 5,
+    "count": 11,
+    "contentCount": 0,
+    "coreCount": 11
+  },
+  {
+    "slug": "trees",
+    "name": "Trees",
+    "blurb": "Recursion on left and right; DFS and BFS.",
+    "order": 6,
+    "count": 15,
+    "contentCount": 0,
+    "coreCount": 15
+  },
+  {
+    "slug": "tries",
+    "name": "Tries",
+    "blurb": "Prefix trees for words and autocomplete.",
+    "order": 7,
+    "count": 3,
+    "contentCount": 0,
+    "coreCount": 3
+  },
+  {
+    "slug": "heap",
+    "name": "Heap",
+    "blurb": "Always know the smallest or largest so far.",
+    "order": 8,
+    "count": 7,
+    "contentCount": 0,
+    "coreCount": 7
+  },
+  {
+    "slug": "backtracking",
+    "name": "Backtracking",
+    "blurb": "Choose, explore, un-choose.",
+    "order": 9,
+    "count": 9,
+    "contentCount": 0,
+    "coreCount": 9
+  },
+  {
+    "slug": "graphs",
+    "name": "Graphs",
+    "blurb": "BFS, DFS, topological order, shortest paths.",
+    "order": 10,
+    "count": 19,
+    "contentCount": 0,
+    "coreCount": 19
+  },
+  {
+    "slug": "dp",
+    "name": "Dynamic Programming",
+    "blurb": "Reuse answers to smaller subproblems.",
+    "order": 11,
+    "count": 23,
+    "contentCount": 0,
+    "coreCount": 23
+  },
+  {
+    "slug": "greedy",
+    "name": "Greedy",
+    "blurb": "Take the locally best step and prove it is safe.",
+    "order": 12,
+    "count": 8,
+    "contentCount": 0,
+    "coreCount": 8
+  },
+  {
+    "slug": "intervals",
+    "name": "Intervals",
+    "blurb": "Sort by start, then merge or sweep.",
+    "order": 13,
+    "count": 6,
+    "contentCount": 0,
+    "coreCount": 6
+  },
+  {
+    "slug": "math",
+    "name": "Math & Geometry",
+    "blurb": "Matrices, number tricks and simulation.",
+    "order": 14,
+    "count": 8,
+    "contentCount": 0,
+    "coreCount": 8
+  },
+  {
+    "slug": "bit-manipulation",
+    "name": "Bit Manipulation",
+    "blurb": "XOR, masks and shifts.",
+    "order": 15,
+    "count": 7,
+    "contentCount": 0,
+    "coreCount": 7
+  }
+]
