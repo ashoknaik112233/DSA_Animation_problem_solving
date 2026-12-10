@@ -10,6 +10,7 @@ const ACTIVE: Record<LevelKey, string> = {
 const HIT: Record<LevelKey, string> = { brute: 'text-brute', better: 'text-better', optimal: 'text-optimal' };
 
 interface Props {
+  compact?: boolean;
   code: string;
   level: LevelKey;
   line: number | null;
@@ -18,7 +19,7 @@ interface Props {
   notes?: Record<string, string>;
 }
 
-export function CodePanel({ code, level, line, hits, errorLine, notes }: Props) {
+export function CodePanel({ code, level, line, hits, errorLine, notes, compact = false }: Props) {
   const lines = useMemo(() => code.replace(/\s+$/, '').split('\n'), [code]);
   const solutionEnd = useMemo(() => solutionLineCount(lines), [lines]);
   const [showHarness, setShowHarness] = useState(false);
@@ -37,7 +38,7 @@ export function CodePanel({ code, level, line, hits, errorLine, notes }: Props) 
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-      <div ref={scrollRef} className="max-h-[420px] overflow-auto py-2 font-mono text-[13px] leading-6" role="region" aria-label="Solution code">
+      <div ref={scrollRef} className={`${compact ? 'max-h-[300px]' : 'max-h-[460px]'} overflow-auto py-2 font-mono text-[13px] leading-6`} role="region" aria-label="Solution code">
         <ol className="min-w-max">
           {lines.slice(0, shown).map((text, i) => {
             const n = i + 1;

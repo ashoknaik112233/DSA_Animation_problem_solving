@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useMemo } from 'react';
 import { explainStep } from '../engine/explain';
 import { analyseTrace } from '../engine/layout';
@@ -76,8 +76,7 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
               </span>
               <code className="truncate font-mono text-muted">{lineText}</code>
             </div>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={index} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+            <motion.div key={index} initial={{ opacity: 0.4, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }}>
                 {explanation.note && <p className="mt-2 text-sm font-medium">{explanation.note}</p>}
                 <p className={`mt-1 text-sm ${explanation.note ? 'text-muted' : 'font-medium'}`}>{explanation.title}</p>
                 {explanation.details.length > 0 && explanation.details.join(', ') !== explanation.title && (
@@ -89,8 +88,7 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
                     ))}
                   </div>
                 )}
-              </motion.div>
-            </AnimatePresence>
+            </motion.div>
           </>
         ) : (
           <p className="text-sm text-muted">No lines ran.</p>
@@ -116,7 +114,7 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
       </div>
 
       <div className={wide ? 'grid gap-3 lg:grid-cols-2' : 'flex flex-col gap-3'}>
-        <CodePanel code={code} level={level} line={step?.line ?? null} hits={hits} errorLine={atEnd ? trace.error?.line : null} notes={notes} />
+        <CodePanel compact={!wide} code={code} level={level} line={step?.line ?? null} hits={hits} errorLine={atEnd ? trace.error?.line : null} notes={notes} />
         <div className="min-w-0">
           <StepView steps={steps} index={index} analysis={analysis} />
         </div>
