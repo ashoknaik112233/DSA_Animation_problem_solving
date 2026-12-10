@@ -1,0 +1,16 @@
+{
+  "id": 1046,
+  "title": "Last Stone Weight",
+  "slug": "last-stone-weight",
+  "difficulty": "Easy",
+  "topics": [
+    "heap"
+  ],
+  "pattern": "Max-heap simulation",
+  "leetcodeUrl": "https://leetcode.com/problems/last-stone-weight/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Inserting the leftover stone into its sorted place avoids re-sorting the whole pile every round.",
+    "optimal": "A max-heap hands over the two heaviest stones in O(log n), so each round is cheap."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 211,
+  "title": "Design Add and Search Words Data Structure",
+  "slug": "design-add-and-search-words-data-structure",
+  "difficulty": "Medium",
+  "topics": [
+    "tries"
+  ],
+  "pattern": "Trie + DFS for wildcards",
+  "leetcodeUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Grouping words by length means a query only compares against words that could possibly match.",
+    "optimal": "A trie lets matching letters share one path, and only the '.' positions branch out."
+  }
+}

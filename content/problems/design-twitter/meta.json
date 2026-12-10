@@ -1,0 +1,16 @@
+{
+  "id": 355,
+  "title": "Design Twitter",
+  "slug": "design-twitter",
+  "difficulty": "Medium",
+  "topics": [
+    "heap"
+  ],
+  "pattern": "Merge newest posts with a heap",
+  "leetcodeUrl": "https://leetcode.com/problems/design-twitter/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Keeping posts per user means the feed only looks at people you follow, not every post ever made.",
+    "optimal": "A heap merges each followed user's newest posts and stops after 10, instead of collecting and sorting all of them."
+  }
+}

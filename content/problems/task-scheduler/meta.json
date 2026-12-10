@@ -1,0 +1,17 @@
+{
+  "id": 621,
+  "title": "Task Scheduler",
+  "slug": "task-scheduler",
+  "difficulty": "Medium",
+  "topics": [
+    "heap",
+    "greedy"
+  ],
+  "pattern": "Most frequent first / counting formula",
+  "leetcodeUrl": "https://leetcode.com/problems/task-scheduler/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A max-heap picks the most urgent task in O(log 26) instead of scanning every task type each tick.",
+    "optimal": "The answer depends only on the highest frequency and how many tasks share it, so a formula replaces the simulation."
+  }
+}

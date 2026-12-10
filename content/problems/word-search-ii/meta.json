@@ -1,0 +1,17 @@
+{
+  "id": 212,
+  "title": "Word Search II",
+  "slug": "word-search-ii",
+  "difficulty": "Hard",
+  "topics": [
+    "tries",
+    "backtracking"
+  ],
+  "pattern": "Trie-guided grid DFS",
+  "leetcodeUrl": "https://leetcode.com/problems/word-search-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A set of all word prefixes lets one shared search stop early, instead of a separate full search for every word.",
+    "optimal": "A trie walks the board and the word list together, and pruning found words keeps later searches short."
+  }
+}
