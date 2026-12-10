@@ -76,3 +76,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Show operators like == and <= exactly as typed: no programming ligatures. */
+.font-mono,
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}

@@ -19,7 +19,7 @@ def solve(nums, target):
 
 # ---- cases ----
 cases = [
-    {"input": {"nums": [-7, -2, 0, 4, 9, 15, 21, 30], "target": 21}, "expected": 6},
+    {"input": {"nums": [-9, -7, -4, -2, 0, 3, 4, 8, 11, 15, 19, 21, 26, 30, 34, 40], "target": 34}, "expected": 14},
     {"input": {"nums": [1, 3, 5, 8], "target": 6}, "expected": -1},
     {"input": {"nums": [11], "target": 11}, "expected": 0},
 ]

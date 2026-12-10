@@ -16,13 +16,14 @@ The same halving with a **loop** that moves `lo` and `hi` directly: O(log n) tim
 
 ## Dry run
 
-Optimal solution on `nums = [-7, -2, 0, 4, 9, 15, 21, 30]`, `target = 21`:
+Optimal solution on `nums = [-9, -7, -4, -2, 0, 3, 4, 8, 11, 15, 19, 21, 26, 30, 34, 40]`, `target = 34`:
 
 | lo | hi | mid | nums[mid] | action |
 |---|---|---|---|---|
-| 0 | 7 | 3 | 4 | 4 < 21 → lo = 4 |
-| 4 | 7 | 5 | 15 | 15 < 21 → lo = 6 |
-| 6 | 7 | 6 | 21 | found → return 6 |
+| 0 | 15 | 7 | 8 | 8 < 34 → lo = 8 |
+| 8 | 15 | 11 | 21 | 21 < 34 → lo = 12 |
+| 12 | 15 | 13 | 30 | 30 < 34 → lo = 14 |
+| 14 | 15 | 14 | 34 | found → return 14 |
 
 ## Complexity
 

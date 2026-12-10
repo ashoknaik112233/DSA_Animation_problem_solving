@@ -5,8 +5,8 @@ Given a list `nums` of **distinct** integers sorted in increasing order and an i
 ### Examples
 
 **Example 1**
-Input: `nums = [-7, -2, 0, 4, 9, 15, 21, 30]`, `target = 21`
-Output: `6`
+Input: `nums = [-9, -7, -4, -2, 0, 3, 4, 8, 11, 15, 19, 21, 26, 30, 34, 40]`, `target = 34`
+Output: `14`
 
 **Example 2**
 Input: `nums = [1, 3, 5, 8]`, `target = 6`
