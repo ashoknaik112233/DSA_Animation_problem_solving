@@ -52,14 +52,12 @@ class TraceLimit(BaseException):
 
 class _Snap:
     def __init__(self):
-        self.ids = {}
         self.seen = set()
 
     def obj_id(self, obj):
-        key = id(obj)
-        if key not in self.ids:
-            self.ids[key] = len(self.ids) + 1
-        return self.ids[key]
+        # id() is stable while the object is alive, so a node keeps the same
+        # id across steps and the front end can animate it.
+        return id(obj) % 2**52
 
     def value(self, v, depth=0):
         if v is None:
@@ -178,6 +176,7 @@ class Tracer:
         self.pending = {}  # frame id -> line about to run
         self.frames = []  # active traced frames (outermost first)
         self.frame_ids = {}
+        self.entry = {}  # frame id -> locals at call time (the arguments)
         self.start = 0.0
         self.counter = 0
 
@@ -207,6 +206,9 @@ class Tracer:
         }
         if has_return:
             step["returnValue"] = _Snap().value(return_value)
+        entry = self.entry.pop(id(frame), None)
+        if entry is not None:
+            step["before"] = entry
         self.steps.append(step)
 
     def global_trace(self, frame, event, arg):
@@ -222,6 +224,7 @@ class Tracer:
             if line is not None:
                 self._emit(caller, line, "call")
         self.frames.append(frame)
+        self.entry[id(frame)] = snapshot_locals(frame)
         return self.local_trace
 
     def local_trace(self, frame, event, arg):
@@ -240,6 +243,7 @@ class Tracer:
             if self.frames and self.frames[-1] is frame:
                 self.frames.pop()
             self.frame_ids.pop(key, None)
+            self.entry.pop(key, None)
         return self.local_trace
 
 

@@ -33,7 +33,7 @@ export default {
         lift: '0 2px 4px rgb(0 0 0 / 0.06), 0 18px 40px -12px rgb(0 0 0 / 0.25)',
       },
       keyframes: {
-        flash: { '0%': { backgroundColor: 'rgb(var(--brand) / 0.45)' }, '100%': { backgroundColor: 'transparent' } },
+        flash: { '0%': { backgroundColor: 'rgb(var(--brand) / 0.45)' }, '100%': { backgroundColor: 'rgb(var(--surface))' } },
       },
       animation: { flash: 'flash 0.9s ease-out' },
     },
