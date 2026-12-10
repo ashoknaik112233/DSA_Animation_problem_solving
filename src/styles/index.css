@@ -4,62 +4,144 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light: cool white, slate ink, violet → cyan accent. */
   :root {
-    --bg: 246 245 241;
+    --bg: 247 248 252;
     --surface: 255 255 255;
-    --surface2: 239 238 233;
-    --line: 223 221 213;
-    --ink: 21 23 31;
-    --muted: 92 97 115;
-    --brand: 124 77 255;
-    --brute: 220 38 74;
-    --better: 205 120 0;
+    --surface2: 240 243 249;
+    --line: 223 228 239;
+    --ink: 15 20 38;
+    --muted: 82 92 118;
+    --brand: 109 74 255;
+    --accent: 8 145 178;
+    --brute: 225 29 72;
+    --better: 217 119 6;
     --optimal: 37 99 235;
     --solved: 22 163 74;
     --easy: 22 163 74;
-    --medium: 205 120 0;
-    --hard: 220 38 74;
+    --medium: 217 119 6;
+    --hard: 225 29 72;
+    --glow: 0.10;
+    --grid: 0.55;
     color-scheme: light;
   }
+  /* Dark (default): deep navy editor, glowing violet → cyan accent. */
   .dark {
-    --bg: 11 13 20;
-    --surface: 19 22 32;
-    --surface2: 27 31 44;
-    --line: 41 46 63;
-    --ink: 233 235 243;
-    --muted: 144 150 172;
-    --brand: 160 130 255;
-    --brute: 244 63 94;
-    --better: 245 158 11;
-    --optimal: 77 141 255;
-    --solved: 34 197 94;
+    --bg: 7 10 20;
+    --surface: 13 18 33;
+    --surface2: 21 27 47;
+    --line: 34 42 68;
+    --ink: 232 236 248;
+    --muted: 138 148 178;
+    --brand: 157 124 255;
+    --accent: 34 211 238;
+    --brute: 251 92 124;
+    --better: 251 191 36;
+    --optimal: 96 165 250;
+    --solved: 52 211 153;
     --easy: 52 211 153;
     --medium: 251 191 36;
     --hard: 251 113 133;
+    --glow: 0.22;
+    --grid: 0.45;
     color-scheme: dark;
   }
   html { @apply bg-bg text-ink antialiased; -webkit-tap-highlight-color: transparent; }
-  body { @apply min-h-screen font-sans; }
+  body { @apply min-h-screen font-sans; font-feature-settings: 'cv11', 'ss01'; }
+  /* Editor backdrop: a soft glow at the top and a faint grid that fades out. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 45% at 20% -5%, rgb(var(--brand) / var(--glow)), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 90% 5%, rgb(var(--accent) / calc(var(--glow) * 0.7)), transparent 70%),
+      linear-gradient(rgb(var(--line) / var(--grid)) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgb(var(--line) / var(--grid)) 1px, transparent 1px) 0 0 / 48px 48px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
   :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: rgb(var(--brand) / 0.3); }
+  ::selection { background: rgb(var(--brand) / 0.35); }
 }
 
 @layer components {
-  .card { @apply rounded-3xl border border-line bg-surface shadow-soft; }
+  .card {
+    @apply rounded-2xl border border-line bg-surface/80 shadow-soft backdrop-blur-sm;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 40%);
+  }
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-4 text-sm font-medium transition-colors
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition-all
       disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-ghost { @apply btn border border-line bg-surface hover:bg-surface2; }
-  .btn-solid { @apply btn bg-ink text-bg hover:opacity-90; }
+  .btn-ghost { @apply btn border border-line bg-surface/80 hover:border-brand/50 hover:bg-surface2; }
+  .btn-solid {
+    @apply btn bg-gradient-to-r from-brand to-accent text-white shadow-glow hover:-translate-y-px hover:brightness-110;
+  }
   .icon-btn {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface transition-colors hover:bg-surface2
-      disabled:opacity-40;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface/80 transition-colors
+      hover:border-brand/50 hover:bg-surface2 disabled:opacity-40;
   }
   .chip { @apply inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs font-medium; }
   .input {
-    @apply min-h-[44px] w-full rounded-2xl border border-line bg-surface px-4 text-sm placeholder:text-muted focus:border-brand focus:outline-none;
+    @apply min-h-[44px] w-full rounded-xl border border-line bg-surface px-4 text-sm placeholder:text-muted focus:border-brand focus:outline-none;
   }
+  /* Page width shared by header, pages and footer: wide, with padding that grows with the screen. */
+  .shell { @apply mx-auto w-full max-w-[1760px] px-4 sm:px-6 lg:px-8 2xl:px-12; }
+  /* Full-bleed width for the problem workspace. */
+  .shell-full { @apply w-full px-3 sm:px-4 2xl:px-6; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .text-gradient { @apply bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent; }
+}
+
+/* Step slider: slim track that fills with the level colour, round thumb. */
+.step-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.step-range:disabled { cursor: not-allowed; opacity: 0.5; }
+.step-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--range-accent) 0 var(--range-fill), rgb(var(--line)) var(--range-fill) 100%);
+}
+.step-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -4px;
+  height: 12px;
+  width: 12px;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  border: 2px solid var(--range-accent);
+  box-shadow: 0 0 0 3px rgb(var(--bg) / 0.7);
+  transition: transform 0.15s;
+}
+.step-range:hover::-webkit-slider-thumb { transform: scale(1.2); }
+.step-range::-moz-range-track { height: 4px; border-radius: 999px; background: rgb(var(--line)); }
+.step-range::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--range-accent); }
+.step-range::-moz-range-thumb {
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  border: 3px solid var(--range-accent);
+  box-shadow: 0 0 0 4px rgb(var(--bg) / 0.7);
+}
+.step-range:focus-visible { outline: none; }
+.step-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(var(--brand) / 0.5); }
+
+/* Very large monitors: scale the whole UI (everything is sized in rem) so text and code stay comfortable to read. */
+@media (min-width: 2200px) {
+  html { font-size: 17px; }
+}
+@media (min-width: 2800px) {
+  html { font-size: 18.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

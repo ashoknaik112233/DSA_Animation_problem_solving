@@ -47,7 +47,7 @@ export function Layout() {
           Skip to content
         </a>
         <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
-          <div className={`mx-auto flex h-16 items-center gap-2 px-3 sm:px-5 ${isProblem ? 'max-w-[1800px]' : 'max-w-6xl'}`}>
+          <div className={`flex h-16 items-center gap-2 ${isProblem ? 'shell-full' : 'shell'}`}>
             <Logo />
             <nav className="ml-2 hidden items-center gap-1 sm:flex" aria-label="Main">
               <NavLink to="/" end className={navCls}>Roadmap</NavLink>
@@ -74,7 +74,7 @@ export function Layout() {
           <Outlet />
         </main>
         <footer className="border-t border-line/70">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="shell flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
             <p>Not affiliated with LeetCode. Problems are classic algorithm challenges, explained in our own words.</p>
             <div className="flex gap-4">
               <Link to="/about" className="hover:text-ink">About</Link>

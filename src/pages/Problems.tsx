@@ -77,7 +77,7 @@ export default function Problems() {
   const select = 'min-h-[44px] rounded-2xl border border-line bg-surface px-3 text-sm focus:border-brand focus:outline-none';
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-5">
+    <div className="shell pb-20 pt-8">
       <header className="mb-6">
         <h1 className="text-3xl font-bold tracking-tight">All problems</h1>
         <p className="text-muted">

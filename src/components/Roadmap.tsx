@@ -17,6 +17,7 @@ interface Pt {
 }
 
 function columnsFor(width: number) {
+  if (width >= 1480) return 6;
   if (width >= 980) return 4;
   if (width >= 560) return 2;
   return 1;
@@ -116,20 +117,17 @@ export function Roadmap({ topics, problems, progress }: Props) {
               <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.04 * i }}>
                 <Link
                   to={`/topic/${t.slug}`}
-                  className="card group relative flex items-center gap-4 p-4 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  className="card group relative flex items-center gap-4 p-4 transition-all hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lift"
                 >
                   <div>
                     <ProgressRing value={solved} max={t.count} label={`${t.name}: ${solved} of ${t.count} solved`}>
-                      <span className="font-mono">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-mono text-muted group-hover:text-ink">{String(i + 1).padStart(2, '0')}</span>
                     </ProgressRing>
                   </div>
                   <div className="min-w-0">
                     <h3 className="truncate font-semibold group-hover:text-brand">{t.name}</h3>
-                    <p className="text-xs text-muted">
-                      {t.count} problems
-                      {t.contentCount > 0 && <span className="text-solved"> · {t.contentCount} animated</span>}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted">
+                    <p className="text-xs text-muted">{t.count} problems</p>
+                    <p className={`mt-0.5 text-xs ${solved ? 'text-solved' : 'text-muted'}`}>
                       {solved}/{t.count} solved
                     </p>
                   </div>

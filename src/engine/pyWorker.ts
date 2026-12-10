@@ -11,7 +11,7 @@ import type { LoadProgress, WorkerRequest, WorkerResponse } from './types';
 declare const self: DedicatedWorkerGlobalScope;
 
 interface TracerModule {
-  trace_json(code: string, input: string | null, caseIndex: number): string;
+  trace_json(code: string, input: string | null, caseIndex: number, prelude: string | null): string;
   inspect_json(code: string): string;
 }
 
@@ -106,7 +106,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
     if (!tracer) throw new Error('Python is not loaded yet');
     post({ type: 'start', id: req.id });
-    const json = req.type === 'trace' ? tracer.trace_json(req.code, req.input, req.caseIndex) : tracer.inspect_json(req.code);
+    const json = req.type === 'trace' ? tracer.trace_json(req.code, req.input, req.caseIndex, req.prelude ?? null) : tracer.inspect_json(req.code);
     post({ type: 'done', id: req.id, json });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);

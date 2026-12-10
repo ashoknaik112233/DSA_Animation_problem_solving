@@ -6,30 +6,37 @@ import type { TraceResult } from '../engine/types';
 import { MAX_SECONDS, MAX_STEPS } from '../engine/types';
 import { usePlayer } from '../hooks/usePlayer';
 import { LEVEL_LABEL, type LevelKey } from '../lib/types';
+
+/** A built-in level, or the learner's own code. */
+export type Tone = LevelKey | 'mine';
 import { StepView } from '../visualizers/StepView';
 import { CodePanel } from './CodePanel';
 import { PlayerControls } from './PlayerControls';
 
-export const LEVEL_RGB: Record<LevelKey, string> = {
+export const LEVEL_RGB: Record<Tone, string> = {
   brute: 'rgb(var(--brute))',
   better: 'rgb(var(--better))',
   optimal: 'rgb(var(--optimal))',
+  mine: 'rgb(var(--brand))',
 };
-const LEVEL_TEXT: Record<LevelKey, string> = { brute: 'text-brute', better: 'text-better', optimal: 'text-optimal' };
-const LEVEL_BORDER: Record<LevelKey, string> = { brute: 'border-brute/50', better: 'border-better/50', optimal: 'border-optimal/50' };
+const LEVEL_TEXT: Record<Tone, string> = { brute: 'text-brute', better: 'text-better', optimal: 'text-optimal', mine: 'text-brand' };
+const LEVEL_BORDER: Record<Tone, string> = { brute: 'border-brute/50', better: 'border-better/50', optimal: 'border-optimal/50', mine: 'border-brand/50' };
+const TONE_LABEL: Record<Tone, string> = { ...LEVEL_LABEL, mine: 'Your code' };
 
 interface Props {
   code: string;
-  level: LevelKey;
+  level: Tone;
   trace: TraceResult;
   traceKey: string;
   notes?: Record<string, string>;
   autoplay?: boolean;
   wide?: boolean;
   onComplete?: () => void;
+  /** Extra content shown under the drawing, e.g. the step comparison. */
+  footer?: React.ReactNode;
 }
 
-export function Player({ code, level, trace, traceKey, notes, autoplay = true, wide = false, onComplete }: Props) {
+export function Player({ code, level, trace, traceKey, notes, autoplay = true, wide = false, onComplete, footer }: Props) {
   const steps = trace.steps;
   const lines = useMemo(() => code.split('\n'), [code]);
   const analysis = useMemo(() => analyseTrace(code, steps, trace.params ?? []), [code, steps, trace.params]);
@@ -52,7 +59,7 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
   const atEnd = index === steps.length - 1;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 xl:min-h-0 xl:flex-1">
       <PlayerControls
         index={index}
         total={steps.length}
@@ -67,7 +74,9 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
         accent={LEVEL_RGB[level]}
       />
 
-      <div className={`rounded-2xl border bg-surface p-3 ${LEVEL_BORDER[level]}`} aria-live="polite" aria-atomic="true">
+      <div className={`grid gap-3 xl:min-h-0 xl:flex-1 ${wide ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : 'lg:grid-cols-2'}`}>
+      <div className="flex min-w-0 flex-col gap-3 xl:min-h-0">
+      <div className={`shrink-0 rounded-xl border bg-surface p-3 ${LEVEL_BORDER[level]}`} aria-live="polite" aria-atomic="true">
         {step ? (
           <>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -108,16 +117,20 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
         )}
         {atEnd && !trace.error && !trace.stopped && trace.passed !== null && (
           <p className={`mt-2 text-xs font-medium ${trace.passed ? 'text-solved' : 'text-hard'}`}>
-            {trace.passed ? `✓ ${LEVEL_LABEL[level]} returned the expected answer.` : '✗ This output differs from the expected answer.'}
+            {trace.passed ? `✓ ${TONE_LABEL[level]} returned the expected answer.` : '✗ This output differs from the expected answer.'}
           </p>
         )}
       </div>
 
-      <div className={wide ? 'grid gap-3 lg:grid-cols-2' : 'flex flex-col gap-3'}>
-        <CodePanel compact={!wide} code={code} level={level} line={step?.line ?? null} hits={hits} errorLine={atEnd ? trace.error?.line : null} notes={notes} />
-        <div className="min-w-0">
+        <CodePanel fill code={code} level={level} line={step?.line ?? null} hits={hits} errorLine={atEnd ? trace.error?.line : null} notes={notes} />
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-bg/40 p-3 xl:min-h-0 xl:overflow-y-auto" aria-label="Variables">
+        <div className="min-w-0 flex-1">
           <StepView steps={steps} index={index} analysis={analysis} />
         </div>
+        {footer}
+      </div>
       </div>
     </div>
   );

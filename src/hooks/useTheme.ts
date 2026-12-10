@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeChoice = 'system' | 'light' | 'dark';
-const KEY = 'codeflow:theme';
+const KEY = 'codeflow:theme-v2';
 
 function systemDark() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -10,13 +10,13 @@ function systemDark() {
 function apply(choice: ThemeChoice) {
   const dark = choice === 'dark' || (choice === 'system' && systemDark());
   document.documentElement.classList.toggle('dark', dark);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0d14' : '#f6f5f1');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#070a14' : '#f7f8fc');
 }
 
 export function useTheme() {
   const [choice, setChoice] = useState<ThemeChoice>(() => {
     const v = localStorage.getItem(KEY);
-    return v === 'light' || v === 'dark' ? v : 'system';
+    return v === 'light' || v === 'system' ? v : 'dark';
   });
 
   useEffect(() => {

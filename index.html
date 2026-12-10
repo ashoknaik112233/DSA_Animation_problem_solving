@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Code Flow — watch algorithms think, line by line</title>
     <meta name="description" content="Classic algorithm problems explained in our own words, each with brute, better and optimal solutions animated line by line in your browser." />
-    <meta name="theme-color" content="#0b0d14" />
+    <meta name="theme-color" content="#070a14" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Code Flow" />
@@ -17,7 +17,7 @@
       // Apply the theme before first paint to avoid a flash.
       (function () {
         try {
-          var t = localStorage.getItem('codeflow:theme') || 'system';
+          var t = localStorage.getItem('codeflow:theme-v2') || 'dark';
           var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.classList.toggle('dark', dark);
         } catch (e) { document.documentElement.classList.add('dark'); }

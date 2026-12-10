@@ -1,69 +1,142 @@
 import { Link } from 'react-router-dom';
+import { ArrowRightIcon } from '../components/Icons';
 import { PageTransition } from '../components/PageTransition';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useIndex } from '../hooks/useIndex';
+
+const levels = [
+  { name: 'Brute', cls: 'text-brute', bar: 'bg-brute', text: 'The straightforward idea that works, usually by checking everything.' },
+  { name: 'Better', cls: 'text-better', bar: 'bg-better', text: 'One key insight that removes the biggest waste.' },
+  { name: 'Optimal', cls: 'text-optimal', bar: 'bg-optimal', text: 'The answer an interviewer hopes for, and why it is the best you can do.' },
+];
+
+const steps = [
+  {
+    title: 'Python runs in your browser',
+    text: 'The first problem you open downloads a Python runtime (about 11 MB, saved for next time). The real solution code runs on your machine, not on a server.',
+  },
+  {
+    title: 'Every line is recorded',
+    text: 'A tracer notes each line as it runs, with a snapshot of every variable at that moment.',
+  },
+  {
+    title: 'Variables are drawn',
+    text: 'Lists become cells with pointer badges, maps and sets become chips, 2-D lists become grids, and linked nodes become boxes and arrows.',
+  },
+  {
+    title: 'You try it yourself',
+    text: 'Change the input, or write your own solution under "Your code" and watch it run against the same examples.',
+  },
+];
+
+function Section({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-16 2xl:mt-20">
+      <p className="mb-1 font-mono text-xs uppercase tracking-widest text-accent">{eyebrow}</p>
+      <h2 className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export default function About() {
-  useDocumentMeta('About', 'What Code Flow is, how the line-by-line animations work, and how the content is written.');
+  useDocumentMeta('About', 'What Code Flow is, how the line-by-line animations work, and how your data is kept.');
+  const { problems, topics } = useIndex();
+
+  const facts = [
+    { value: problems.length || 150, label: 'classic problems' },
+    { value: topics.length || 16, label: 'roadmap stations' },
+    { value: 'Free', label: 'no account needed' },
+    { value: 'Local', label: 'runs in your browser' },
+  ];
+
   return (
-    <PageTransition className="mx-auto max-w-3xl px-5 pb-24 pt-10">
-      <h1 className="text-4xl font-bold tracking-tight">About Code Flow</h1>
-      <div className="mt-6 space-y-8 text-[17px] leading-relaxed">
-        <section>
-          <p>
-            Code Flow is a free learning site for the classic algorithm problems that show up in coding interviews. The goal is
-            simple: instead of reading a solution, you <em>watch it run</em> – every line, every variable, every pointer move –
-            and you see how a slow idea turns into a fast one.
+    <PageTransition className="shell pb-24 pt-10 lg:pt-16">
+      {/* Intro */}
+      <header className="grid items-end gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">// about</p>
+          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl 2xl:text-6xl">
+            Learn algorithms by <span className="text-gradient">watching them run</span>.
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+            Code Flow is a free learning site for the classic problems that come up in coding interviews. Instead of reading a finished solution, you
+            watch it run: every line, every variable, every pointer move. You see how a slow idea turns into a fast one.
           </p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-2xl font-semibold">Three levels for every problem</h2>
-          <ul className="space-y-2">
-            <li><span className="font-semibold text-brute">Brute</span> – the straightforward idea that works, usually by checking everything.</li>
-            <li><span className="font-semibold text-better">Better</span> – one key insight that removes the biggest waste.</li>
-            <li><span className="font-semibold text-optimal">Optimal</span> – the answer an interviewer hopes for, with the reason it is the best.</li>
-          </ul>
-          <p className="mt-3">
-            All three levels run on the same input, and the step counter shows how much work each one does, so the speed-up is
-            something you can see rather than take on trust.
-          </p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-2xl font-semibold">How the animation works</h2>
-          <p>
-            When you open a problem, your browser downloads a small Python runtime (Pyodide, Python compiled to WebAssembly) and
-            runs the real solution file inside a background worker. A tracer records every executed line together with a
-            snapshot of the local variables. The player then picks a picture for each variable automatically: lists become rows
-            of cells with pointer badges, dictionaries and sets become chips, stacks are drawn as stacks, 2-D lists as grids and
-            linked nodes as boxes and arrows. You can edit the input and re-run all three levels yourself.
-          </p>
-          <p className="mt-3 text-muted">
-            "Steps" counts executed Python lines. Work done inside built-ins such as <code className="font-mono text-sm">sorted()</code>{' '}
-            counts as one step, so always read the step count together with the time complexity.
-          </p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-2xl font-semibold">Original wording</h2>
-          <p>
-            Every problem statement on this site is written in our own words with our own examples. We list each problem by its
-            usual number and title and link to the original page so you can practise and submit there. Code Flow is not
-            affiliated with LeetCode. Problems are classic algorithm challenges, explained in our own words.
-          </p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-2xl font-semibold">Your data</h2>
-          <p>
-            There are no accounts and no tracking. Your progress (levels watched, solved problems, bookmarks) is stored only in
-            your browser's local storage.
-          </p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-2xl font-semibold">Open source</h2>
-          <p>The code is MIT licensed. The content pipeline, tracer and visualisers are all in the repository.</p>
-        </section>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link to="/" className="btn-solid">Open the roadmap</Link>
-          <Link to="/problems" className="btn-ghost">Browse problems</Link>
         </div>
+        <dl className="grid grid-cols-2 gap-3 lg:col-span-5">
+          {facts.map((f) => (
+            <div key={f.label} className="card flex flex-col-reverse p-4">
+              <dt className="mt-0.5 text-xs text-muted">{f.label}</dt>
+              <dd className="font-mono text-2xl font-semibold">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      {/* Three levels */}
+      <Section eyebrow="// the method" title="Three solutions for every problem">
+        <div className="grid gap-4 md:grid-cols-3">
+          {levels.map((l, i) => (
+            <div key={l.name} className="card relative overflow-hidden p-5">
+              <span className={`absolute inset-x-0 top-0 h-1 ${l.bar}`} aria-hidden="true" />
+              <p className="font-mono text-xs text-muted">Level {i + 1}</p>
+              <h3 className={`mt-1 text-xl font-bold ${l.cls}`}>{l.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{l.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          All three run on the same input, and the step counter shows how much work each one does, so the speed-up is something you can see rather than
+          take on trust. The written explanation stays hidden until you open the <span className="text-ink">Answer</span> tab, so you can try first.
+        </p>
+      </Section>
+
+      {/* How it works */}
+      <Section eyebrow="// under the hood" title="How the animation works">
+        <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.title} className="card p-5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand/15 font-mono text-sm font-semibold text-brand">{i + 1}</span>
+              <h3 className="mt-3 font-semibold">{s.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 max-w-3xl rounded-xl border border-line bg-surface2/40 px-4 py-3 text-sm leading-relaxed text-muted">
+          <span className="font-semibold text-ink">Reading the step count: </span>a step is one executed Python line. Work done inside built-ins such as{' '}
+          <code className="rounded bg-surface2 px-1 font-mono text-[0.85em] text-ink">sorted()</code> counts as one step, so read it together with the time
+          complexity.
+        </p>
+      </Section>
+
+      {/* Data and content */}
+      <Section eyebrow="// the fine print" title="Your data and our content">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="card p-6">
+            <h3 className="font-semibold">Your data stays with you</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              There are no accounts and no tracking. Your progress, bookmarks and the code you write are saved only in this browser. Clearing your browser
+              data resets them, and they do not follow you to another device.
+            </p>
+          </div>
+          <div className="card p-6">
+            <h3 className="font-semibold">Written in our own words</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Every problem statement here is written in our own words, with our own examples. Each problem keeps its usual number and title and links to the
+              original page, so you can practise and submit there. Code Flow is not affiliated with LeetCode.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <div className="mt-16 flex flex-wrap items-center gap-3">
+        <Link to="/" className="btn-solid h-12 px-5">
+          Open the roadmap <ArrowRightIcon size={16} />
+        </Link>
+        <Link to="/problems" className="btn-ghost h-12 px-5">
+          Browse every problem
+        </Link>
       </div>
     </PageTransition>
   );

@@ -61,3 +61,12 @@ export const SparkIcon = ({ size, ...p }: P) => (
 export const ExpandIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
 );
+export const LockIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+);
+export const EyeIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+);
+export const PanelIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></svg>
+);

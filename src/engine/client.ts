@@ -96,9 +96,9 @@ class PyEngine {
     return this.ready;
   }
 
-  async trace(code: string, opts: { input?: string | null; caseIndex?: number } = {}): Promise<TraceResult> {
+  async trace(code: string, opts: { input?: string | null; caseIndex?: number; prelude?: string | null } = {}): Promise<TraceResult> {
     await this.init();
-    const json = await this.send({ type: 'trace', code, input: opts.input ?? null, caseIndex: opts.caseIndex ?? 0 });
+    const json = await this.send({ type: 'trace', code, input: opts.input ?? null, caseIndex: opts.caseIndex ?? 0, prelude: opts.prelude ?? null });
     const data: unknown = JSON.parse(json);
     return data as TraceResult;
   }

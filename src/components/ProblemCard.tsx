@@ -6,12 +6,23 @@ import { DifficultyDot } from './Difficulty';
 import { CheckIcon } from './Icons';
 import { LevelBadges } from './LevelBadges';
 
-export function ProblemCard({ problem, progress, index = 0 }: { problem: ProblemSummary; progress?: ProblemProgress; index?: number }) {
+export function ProblemCard({
+  problem,
+  progress,
+  index = 0,
+  topic,
+}: {
+  problem: ProblemSummary;
+  progress?: ProblemProgress;
+  index?: number;
+  /** The roadmap station the learner is browsing; the problem page keeps them in it. */
+  topic?: string;
+}) {
   const solved = isSolved(progress);
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index, 12) * 0.03 }}>
       <Link
-        to={`/problem/${problem.slug}`}
+        to={topic ? `/problem/${problem.slug}?topic=${topic}` : `/problem/${problem.slug}`}
         className={`card group flex h-full flex-col gap-3 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift ${problem.hasContent ? '' : 'opacity-60'}`}
       >
         <div className="flex items-center justify-between gap-2">

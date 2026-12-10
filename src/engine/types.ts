@@ -69,7 +69,7 @@ export interface LoadProgress {
 // ---- worker protocol ----
 export type WorkerRequest =
   | { type: 'init'; id: number; base: string }
-  | { type: 'trace'; id: number; code: string; input: string | null; caseIndex: number }
+  | { type: 'trace'; id: number; code: string; input: string | null; caseIndex: number; prelude?: string | null }
   | { type: 'inspect'; id: number; code: string };
 
 export type WorkerResponse =

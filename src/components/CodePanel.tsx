@@ -2,24 +2,28 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { solutionLineCount, TOKEN_CLASS, tokenize } from '../lib/pyHighlight';
 import type { LevelKey } from '../lib/types';
 
-const ACTIVE: Record<LevelKey, string> = {
+type Tone = LevelKey | 'mine';
+const ACTIVE: Record<Tone, string> = {
   brute: 'bg-brute/15 border-brute',
   better: 'bg-better/15 border-better',
   optimal: 'bg-optimal/15 border-optimal',
+  mine: 'bg-brand/15 border-brand',
 };
-const HIT: Record<LevelKey, string> = { brute: 'text-brute', better: 'text-better', optimal: 'text-optimal' };
+const HIT: Record<Tone, string> = { brute: 'text-brute', better: 'text-better', optimal: 'text-optimal', mine: 'text-brand' };
 
 interface Props {
   compact?: boolean;
+  /** Grow to fill the parent's height on large screens instead of a fixed max height. */
+  fill?: boolean;
   code: string;
-  level: LevelKey;
+  level: Tone;
   line: number | null;
   hits: Map<number, number>;
   errorLine?: number | null;
   notes?: Record<string, string>;
 }
 
-export function CodePanel({ code, level, line, hits, errorLine, notes, compact = false }: Props) {
+export function CodePanel({ code, level, line, hits, errorLine, notes, compact = false, fill = false }: Props) {
   const lines = useMemo(() => code.replace(/\s+$/, '').split('\n'), [code]);
   const solutionEnd = useMemo(() => solutionLineCount(lines), [lines]);
   const [showHarness, setShowHarness] = useState(false);
@@ -37,8 +41,8 @@ export function CodePanel({ code, level, line, hits, errorLine, notes, compact =
   }, [line]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-      <div ref={scrollRef} className={`${compact ? 'max-h-[300px]' : 'max-h-[460px]'} overflow-auto py-2 font-mono text-[13px] leading-6`} role="region" aria-label="Solution code">
+    <div className={`flex flex-col overflow-hidden rounded-xl border border-line bg-surface ${fill ? 'xl:min-h-0 xl:flex-1' : ''}`}>
+      <div ref={scrollRef} className={`${fill ? 'max-h-[360px] xl:max-h-none xl:min-h-0 xl:flex-1' : compact ? 'max-h-[300px]' : 'max-h-[460px]'} overflow-auto py-2 font-mono text-[13px] leading-6`} role="region" aria-label="Solution code">
         <ol className="min-w-max">
           {lines.slice(0, shown).map((text, i) => {
             const n = i + 1;
@@ -65,8 +69,14 @@ export function CodePanel({ code, level, line, hits, errorLine, notes, compact =
                   ))}
                   {note && <span className="ml-2 select-none text-[11px] text-muted/60" aria-hidden="true">◆</span>}
                 </code>
-                <span className={`w-12 shrink-0 select-none pl-2 text-right text-xs ${count ? HIT[level] : ''}`} aria-label={count ? `ran ${count} times` : undefined}>
-                  {count ? `×${count}` : ''}
+                {/* Pinned to the right edge so the run count stays visible when a line is wider than the panel. */}
+                <span className="sticky right-0 -mr-3 shrink-0 select-none bg-surface">
+                  <span
+                    className={`block w-12 pl-2 pr-3 text-right text-xs ${isError ? 'bg-hard/15' : active ? ACTIVE[level].split(' ')[0] : ''} ${count ? HIT[level] : ''}`}
+                    aria-label={count ? `ran ${count} times` : undefined}
+                  >
+                    {count ? `×${count}` : ''}
+                  </span>
                 </span>
               </li>
             );
@@ -74,7 +84,7 @@ export function CodePanel({ code, level, line, hits, errorLine, notes, compact =
         </ol>
       </div>
       {solutionEnd < lines.length && (
-        <button type="button" onClick={() => setShowHarness((s) => !s)} className="w-full border-t border-line px-3 py-2 text-left text-xs text-muted hover:bg-surface2">
+        <button type="button" onClick={() => setShowHarness((s) => !s)} className="w-full shrink-0 border-t border-line px-3 py-2 text-left text-xs text-muted hover:bg-surface2">
           {showHarness ? 'Hide test cases' : `Show test cases (${lines.length - solutionEnd} lines)`}
         </button>
       )}

@@ -8,8 +8,15 @@ locals *after* that line ran.  The same file is used in two places:
 * in ``pipeline/validate.py``, to check that every solution fits the
   animation budget.
 
-Public entry points: ``trace_json(code, input_json, case_index)`` and
-``inspect_json(code)``; both return JSON strings.
+Public entry points: ``trace_json(code, input_json, case_index, prelude)``
+and ``inspect_json(code)``; both return JSON strings.
+
+``prelude`` is optional Python that runs first in the same namespace but is
+never traced (it is compiled under another file name). The browser uses it
+for code a learner types: common imports, the problem's helper classes such
+as ``ListNode``, and a ``solve`` wrapper around a LeetCode-style
+``class Solution``. Running it separately keeps the learner's line numbers
+exactly as they typed them.
 
 Solution file contract
 ----------------------
@@ -250,12 +257,17 @@ class Tracer:
 # -------------------------------------------------------------- module load
 
 
-def load_module(code):
+PRELUDE_FILENAME = "<prelude>"
+
+
+def load_module(code, prelude=None):
     ns = {"__name__": "solution"}
+    if prelude:
+        exec(compile(prelude, PRELUDE_FILENAME, "exec"), ns)  # noqa: S102
     compiled = compile(code, FILENAME, "exec")
     exec(compiled, ns)  # noqa: S102 - running our own solution files
     if not callable(ns.get("solve")):
-        raise ValueError("The solution file does not define solve(...)")
+        raise ValueError("The code does not define solve(...) or a class Solution with a method")
     return ns
 
 
@@ -289,14 +301,24 @@ def outputs_match(ns, result, expected):
     return a == b
 
 
-def run_trace(code, kwargs, expected=None, has_expected=False, max_steps=MAX_STEPS, max_seconds=MAX_SECONDS):
+def _load_error(exc):
+    line = getattr(exc, "lineno", None)
+    if line is None:
+        tb = exc.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == FILENAME:
+                line = tb.tb_lineno
+            tb = tb.tb_next
+    return {"type": type(exc).__name__, "message": str(exc), "line": line}
+
+
+def run_trace(code, kwargs, expected=None, has_expected=False, max_steps=MAX_STEPS, max_seconds=MAX_SECONDS, prelude=None):
     """Trace one call. Returns a plain dict (see types.ts TraceResult)."""
     out = {"steps": [], "stopped": None, "error": None, "output": None, "passed": None}
     try:
-        ns = load_module(code)
+        ns = load_module(code, prelude)
     except BaseException as exc:  # noqa: BLE001
-        line = getattr(exc, "lineno", None)
-        out["error"] = {"type": type(exc).__name__, "message": str(exc), "line": line}
+        out["error"] = _load_error(exc)
         return out
     out["params"] = solve_params(ns)
     try:
@@ -338,7 +360,7 @@ def run_trace(code, kwargs, expected=None, has_expected=False, max_steps=MAX_STE
     return out
 
 
-def trace_json(code, input_json=None, case_index=0):
+def trace_json(code, input_json=None, case_index=0, prelude=None):
     """Browser entry point. ``input_json`` overrides the case input."""
     expected, has_expected = None, False
     if input_json:
@@ -346,7 +368,10 @@ def trace_json(code, input_json=None, case_index=0):
         if not isinstance(kwargs, dict):
             return json.dumps({"steps": [], "error": {"type": "InputError", "message": "Input must be a JSON object of arguments", "line": None}})
     else:
-        ns = load_module(code)
+        try:
+            ns = load_module(code, prelude)
+        except BaseException as exc:  # noqa: BLE001
+            return json.dumps({"steps": [], "stopped": None, "output": None, "passed": None, "error": _load_error(exc)})
         cases = ns.get("cases") or []
         if not cases:
             return json.dumps({"steps": [], "error": {"type": "InputError", "message": "No cases defined", "line": None}})
@@ -354,7 +379,7 @@ def trace_json(code, input_json=None, case_index=0):
         kwargs = case["input"]
         if "expected" in case:
             expected, has_expected = case["expected"], True
-    return json.dumps(run_trace(code, kwargs, expected, has_expected))
+    return json.dumps(run_trace(code, kwargs, expected, has_expected, prelude=prelude))
 
 
 def inspect_json(code):

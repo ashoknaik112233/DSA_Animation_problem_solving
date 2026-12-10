@@ -15,6 +15,7 @@ export default {
         ink: v('ink'),
         muted: v('muted'),
         brand: v('brand'),
+        accent: v('accent'),
         brute: v('brute'),
         better: v('better'),
         optimal: v('optimal'),
@@ -24,13 +25,14 @@ export default {
         hard: v('hard'),
       },
       fontFamily: {
-        sans: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: { '4xl': '2rem' },
       boxShadow: {
-        soft: '0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12)',
-        lift: '0 2px 4px rgb(0 0 0 / 0.06), 0 18px 40px -12px rgb(0 0 0 / 0.25)',
+        soft: '0 1px 2px rgb(0 0 0 / 0.05), 0 10px 30px -12px rgb(0 0 0 / 0.25)',
+        lift: '0 0 0 1px rgb(var(--brand) / 0.45), 0 18px 44px -14px rgb(var(--brand) / 0.45)',
+        glow: '0 8px 28px -8px rgb(var(--brand) / 0.65)',
       },
       keyframes: {
         flash: { '0%': { backgroundColor: 'rgb(var(--brand) / 0.45)' }, '100%': { backgroundColor: 'rgb(var(--surface))' } },

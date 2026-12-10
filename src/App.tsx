@@ -13,7 +13,7 @@ const Problem = lazy(() => import('./pages/Problem'));
 
 function PageFallback() {
   return (
-    <div className="mx-auto max-w-6xl p-8" aria-busy="true">
+    <div className="shell py-8" aria-busy="true">
       <div className="card h-40 animate-pulse" />
     </div>
   );
