@@ -1,0 +1,16 @@
+{
+  "id": 252,
+  "title": "Meeting Rooms",
+  "slug": "meeting-rooms",
+  "difficulty": "Easy",
+  "topics": [
+    "intervals"
+  ],
+  "pattern": "Sort and compare neighbours",
+  "leetcodeUrl": "https://leetcode.com/problems/meeting-rooms/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Comparing every pair of meetings directly avoids marking every minute of a timeline.",
+    "optimal": "After sorting by start, only neighbouring meetings can clash, so one pass of adjacent checks is enough."
+  }
+}

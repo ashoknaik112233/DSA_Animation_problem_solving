@@ -1,6 +1,8 @@
 # Better: letter edges + DFS post-order topological sort
 # Time: O(total length of words)
 # Space: O(k^2) edges at most
+
+
 def solve(words):
     after = {ch: set() for w in words for ch in w}
     for a, b in zip(words, words[1:]):

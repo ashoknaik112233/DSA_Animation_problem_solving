@@ -1,0 +1,16 @@
+{
+  "id": 1851,
+  "title": "Minimum Interval to Include Each Query",
+  "slug": "minimum-interval-to-include-each-query",
+  "difficulty": "Hard",
+  "topics": [
+    "intervals"
+  ],
+  "pattern": "Offline queries + heap",
+  "leetcodeUrl": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Sorting intervals by size lets each query stop at the first interval that contains it.",
+    "optimal": "Processing queries in sorted order while a heap holds the open intervals (smallest first) handles everything in O((n + q) log n)."
+  }
+}

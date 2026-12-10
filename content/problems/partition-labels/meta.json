@@ -1,0 +1,16 @@
+{
+  "id": 763,
+  "title": "Partition Labels",
+  "slug": "partition-labels",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy"
+  ],
+  "pattern": "Last occurrence greedy",
+  "leetcodeUrl": "https://leetcode.com/problems/partition-labels/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Turning each letter into a span (first to last position) and merging spans avoids re-checking every cut point.",
+    "optimal": "Knowing each letter's last position lets one pass extend the current part and cut the moment it closes."
+  }
+}

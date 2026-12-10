@@ -1,0 +1,16 @@
+{
+  "id": 435,
+  "title": "Non-overlapping Intervals",
+  "slug": "non-overlapping-intervals",
+  "difficulty": "Medium",
+  "topics": [
+    "intervals"
+  ],
+  "pattern": "Greedy by earliest end",
+  "leetcodeUrl": "https://leetcode.com/problems/non-overlapping-intervals/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A DP over sorted intervals finds the longest compatible chain in O(n²) instead of checking all subsets.",
+    "optimal": "Always keeping the interval that ends first leaves the most room for the rest, so one sorted pass is enough."
+  }
+}

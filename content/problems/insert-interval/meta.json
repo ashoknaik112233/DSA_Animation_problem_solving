@@ -1,0 +1,16 @@
+{
+  "id": 57,
+  "title": "Insert Interval",
+  "slug": "insert-interval",
+  "difficulty": "Medium",
+  "topics": [
+    "intervals"
+  ],
+  "pattern": "Three-phase scan",
+  "leetcodeUrl": "https://leetcode.com/problems/insert-interval/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Binary search places the new interval directly, so no full re-sort is needed before merging.",
+    "optimal": "One scan copies the intervals before it, absorbs the overlapping ones and copies the rest, with no insertion or sort at all."
+  }
+}
