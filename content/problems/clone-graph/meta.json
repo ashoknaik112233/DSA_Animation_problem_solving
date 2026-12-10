@@ -1,0 +1,16 @@
+{
+  "id": 133,
+  "title": "Clone Graph",
+  "slug": "clone-graph",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Graph traversal with an old→new map",
+  "leetcodeUrl": "https://leetcode.com/problems/clone-graph/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A dictionary from original to copy finds each copy in O(1) instead of searching a list of copies.",
+    "optimal": "Recursive DFS creates each copy the moment it is first reached, so no separate queue is needed."
+  }
+}

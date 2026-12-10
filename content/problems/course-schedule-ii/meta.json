@@ -1,0 +1,16 @@
+{
+  "id": 210,
+  "title": "Course Schedule II",
+  "slug": "course-schedule-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Topological sort",
+  "leetcodeUrl": "https://leetcode.com/problems/course-schedule-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "DFS post-order with a 'finished' set handles each course once, instead of rescanning all prerequisites every round.",
+    "optimal": "Kahn's algorithm builds the order directly from a queue of ready courses, with no recursion and no reversal."
+  }
+}

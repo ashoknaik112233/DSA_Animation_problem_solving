@@ -1,0 +1,16 @@
+{
+  "id": 207,
+  "title": "Course Schedule",
+  "slug": "course-schedule",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Cycle detection / topological sort",
+  "leetcodeUrl": "https://leetcode.com/problems/course-schedule/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Following prerequisite chains with DFS finds a cycle directly, instead of rescanning the whole prerequisite list once per course taken.",
+    "optimal": "Kahn's algorithm counts remaining prerequisites per course, so every course and edge is handled exactly once."
+  }
+}

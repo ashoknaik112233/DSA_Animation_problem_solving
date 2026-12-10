@@ -1,0 +1,16 @@
+{
+  "id": 417,
+  "title": "Pacific Atlantic Water Flow",
+  "slug": "pacific-atlantic-water-flow",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Reverse flood fill from the borders",
+  "leetcodeUrl": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "One search per cell that stops as soon as both oceans are reached replaces two full searches per cell.",
+    "optimal": "Flooding uphill from each ocean's border visits every cell at most twice in total, instead of once per starting cell."
+  }
+}
