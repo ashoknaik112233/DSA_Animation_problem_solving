@@ -1,0 +1,16 @@
+{
+  "id": 323,
+  "title": "Number of Connected Components in an Undirected Graph",
+  "slug": "number-of-connected-components-in-an-undirected-graph",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Union-find / DFS",
+  "leetcodeUrl": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "One DFS per unvisited node visits each node and edge once, instead of sweeping every edge until the labels settle.",
+    "optimal": "Union-find merges components edge by edge in near-constant time, without building an adjacency list."
+  }
+}

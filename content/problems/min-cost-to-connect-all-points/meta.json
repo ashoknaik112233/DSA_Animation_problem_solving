@@ -1,0 +1,16 @@
+{
+  "id": 1584,
+  "title": "Min Cost to Connect All Points",
+  "slug": "min-cost-to-connect-all-points",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Minimum spanning tree",
+  "leetcodeUrl": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Sorting all edges once and joining with union-find (Kruskal) avoids rescanning every pair for each new point.",
+    "optimal": "Prim's algorithm on the dense graph keeps the best distance to the tree per point, so each step is one O(n) scan with no edge list or sort."
+  }
+}

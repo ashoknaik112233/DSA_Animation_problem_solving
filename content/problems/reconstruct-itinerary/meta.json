@@ -1,0 +1,16 @@
+{
+  "id": 332,
+  "title": "Reconstruct Itinerary",
+  "slug": "reconstruct-itinerary",
+  "difficulty": "Hard",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Eulerian path (Hierholzer)",
+  "leetcodeUrl": "https://leetcode.com/problems/reconstruct-itinerary/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Per-airport sorted destination lists replace scanning every ticket at every step of the backtracking.",
+    "optimal": "Hierholzer's algorithm never backtracks: it appends airports as it gets stuck and reverses at the end, using every ticket exactly once."
+  }
+}

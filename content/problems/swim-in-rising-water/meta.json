@@ -1,0 +1,16 @@
+{
+  "id": 778,
+  "title": "Swim in Rising Water",
+  "slug": "swim-in-rising-water",
+  "difficulty": "Hard",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Minimax path with a heap",
+  "leetcodeUrl": "https://leetcode.com/problems/swim-in-rising-water/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Binary search on the water level needs only O(log n²) flood checks instead of one check per possible level.",
+    "optimal": "A min-heap always extends the path through the lowest reachable cell, finding the answer in a single pass."
+  }
+}
