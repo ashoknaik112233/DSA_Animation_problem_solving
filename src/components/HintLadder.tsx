@@ -1,28 +1,7 @@
 import { useMemo, useState } from 'react';
 import { EyeIcon, LockIcon } from './Icons';
-import { Markdown, splitSections } from './Markdown';
-
-interface Hint {
-  title: string;
-  body: string;
-}
-
-/**
- * Hints shown before the full answer, from least to most revealing. They are
- * taken from text every problem already has: its pattern name, then the
- * brute-force idea, then the key insight (the answer's "Intuition").
- */
-export function buildHints(answer: string, pattern?: string): Hint[] {
-  const sections = splitSections(answer);
-  const find = (prefix: string) => sections.find((s) => s.heading.toLowerCase().startsWith(prefix))?.body.trim();
-  const hints: Hint[] = [];
-  if (pattern) hints.push({ title: 'The pattern', body: `This problem is solved with **${pattern}**.` });
-  const brute = find('brute force');
-  if (brute) hints.push({ title: 'A first approach', body: brute });
-  const intuition = find('intuition');
-  if (intuition) hints.push({ title: 'The key insight', body: intuition });
-  return hints;
-}
+import { buildHints } from '../lib/markdownParts';
+import { Markdown } from './Markdown';
 
 export function HintLadder({ answer, pattern, onReveal }: { answer: string; pattern?: string; onReveal: () => void }) {
   const hints = useMemo(() => buildHints(answer, pattern), [answer, pattern]);

@@ -1,6 +1,9 @@
 import ReactMarkdown, { type Components } from 'react-markdown';
 import rehypeSanitize from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
+import { splitExamples } from '../lib/markdownParts';
+
+export { splitSections } from '../lib/markdownParts';
 
 const components: Components = {
   h2: ({ children }) => <h2 className="mb-2 mt-6 text-xl font-semibold first:mt-0">{children}</h2>,
@@ -42,21 +45,6 @@ export function Markdown({ children }: { children: string }) {
   );
 }
 
-/** Split markdown into sections by `## ` headings. */
-export function splitSections(md: string): { heading: string; body: string }[] {
-  const out: { heading: string; body: string }[] = [];
-  let current: { heading: string; body: string[] } | null = null;
-  for (const line of md.split('\n')) {
-    const m = /^##\s+(.+?)\s*$/.exec(line);
-    if (m) {
-      if (current) out.push({ heading: current.heading, body: current.body.join('\n').trim() });
-      current = { heading: m[1], body: [] };
-    } else if (current) current.body.push(line);
-    else if (line.trim()) current = { heading: '', body: [line] };
-  }
-  if (current) out.push({ heading: current.heading, body: current.body.join('\n').trim() });
-  return out;
-}
 
 /** Markdown for a short value: no paragraph margins, so it sits inline in a row. */
 const inlineComponents: Components = { ...components, p: ({ children }) => <>{children}</> };
@@ -66,44 +54,6 @@ function InlineMarkdown({ children }: { children: string }) {
       {children}
     </ReactMarkdown>
   );
-}
-
-interface Example {
-  title: string;
-  rows: { label: string; text: string }[];
-}
-
-const ROW = /^(Input|Output|Why|Explanation|Note)\s*:\s*(.*)$/i;
-
-/** Pull "### Examples" out of a question: `**Example N**` blocks with `Input:` / `Output:` / `Why:` lines. */
-function splitExamples(md: string): { before: string; examples: Example[]; after: string } | null {
-  const start = /^###\s+Examples?\s*$/im.exec(md);
-  if (!start) return null;
-  const bodyStart = start.index + start[0].length;
-  const next = /^#{2,3}\s+/m.exec(md.slice(bodyStart));
-  const bodyEnd = next ? bodyStart + next.index : md.length;
-  const body = md.slice(bodyStart, bodyEnd);
-
-  const examples: Example[] = [];
-  let current: Example | null = null;
-  for (const raw of body.split('\n')) {
-    const line = raw.trim();
-    if (!line) continue;
-    const head = /^\*\*(Example\s*\d*)\*\*\s*:?\s*$/i.exec(line);
-    if (head) {
-      current = { title: head[1], rows: [] };
-      examples.push(current);
-      continue;
-    }
-    if (!current) return null; // text before the first example: not our format
-    const row = ROW.exec(line);
-    if (row) current.rows.push({ label: row[1][0].toUpperCase() + row[1].slice(1).toLowerCase(), text: row[2] });
-    else if (current.rows.length) current.rows[current.rows.length - 1].text += ` ${line}`;
-    // An unlabelled first line ("Same flights, `k = 2`") describes the input.
-    else current.rows.push({ label: 'Input', text: line });
-  }
-  if (!examples.length || examples.some((e) => !e.rows.length)) return null;
-  return { before: md.slice(0, start.index), examples, after: md.slice(bodyEnd) };
 }
 
 /** A problem statement, with its examples drawn as aligned Input / Output / Why cards. */

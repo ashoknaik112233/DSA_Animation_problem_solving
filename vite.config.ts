@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
@@ -8,7 +9,7 @@ function dropBundledFonts(): Plugin {
     name: 'drop-bundled-fonts',
     enforce: 'pre',
     resolveId(id) {
-      return id.startsWith('@fontsource/') ? '\0empty-font.css' : null;
+      return id.startsWith('@fontsource/') || id.startsWith('@fontsource-variable/') ? '\0empty-font.css' : null;
     },
     load(id) {
       return id === '\0empty-font.css' ? '' : null;
@@ -21,6 +22,7 @@ export default defineConfig(({ mode }) => ({
   base: mode === 'preview-bundle' ? './' : '/',
   plugins: mode === 'preview-bundle' ? [dropBundledFonts(), react()] : [react()],
   worker: { format: 'es' },
+  test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
   build: {
     target: 'es2022',
     rollupOptions: {

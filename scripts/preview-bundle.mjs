@@ -10,7 +10,7 @@ html = html.replace('href="/favicon.svg"', 'href="./favicon.svg"').replace('cont
 if (!html.includes('fonts.googleapis.com')) {
   html = html.replace(
     '</head>',
-    '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />\n  </head>',
+    '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />\n  </head>',
   );
 }
 if (!html.includes('claude:search')) {
