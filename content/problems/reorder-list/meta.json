@@ -1,0 +1,16 @@
+{
+  "id": 143,
+  "title": "Reorder List",
+  "slug": "reorder-list",
+  "difficulty": "Medium",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Middle + reverse + weave",
+  "leetcodeUrl": "https://leetcode.com/problems/reorder-list/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Putting the nodes in an array gives instant access to the back, instead of walking to the tail again for every node.",
+    "optimal": "Splitting at the middle and reversing the back half lets the two halves be woven together in place with O(1) extra space."
+  }
+}

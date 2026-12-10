@@ -1,0 +1,16 @@
+{
+  "id": 19,
+  "title": "Remove Nth Node From End of List",
+  "slug": "remove-nth-node-from-end-of-list",
+  "difficulty": "Medium",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Two pointers with a gap",
+  "leetcodeUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Counting the length first lets us unlink the node directly instead of copying and rebuilding the list.",
+    "optimal": "A leading pointer n steps ahead marks the node in one pass, without knowing the length."
+  }
+}

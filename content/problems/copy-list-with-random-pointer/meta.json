@@ -1,0 +1,16 @@
+{
+  "id": 138,
+  "title": "Copy List with Random Pointer",
+  "slug": "copy-list-with-random-pointer",
+  "difficulty": "Medium",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Interleaved copies",
+  "leetcodeUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A map from each original node to its copy answers 'where does this random pointer go?' in O(1) instead of a walk.",
+    "optimal": "Placing every copy right after its original makes the map unnecessary: copy.random is original.random.next."
+  }
+}

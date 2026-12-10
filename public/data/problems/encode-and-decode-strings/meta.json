@@ -1,0 +1,16 @@
+{
+  "id": 271,
+  "title": "Encode and Decode Strings",
+  "slug": "encode-and-decode-strings",
+  "difficulty": "Medium",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Length-prefix framing",
+  "leetcodeUrl": "https://leetcode.com/problems/encode-and-decode-strings/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Escaping only touches the special character, so the text is copied almost as-is instead of being turned into numbers.",
+    "optimal": "A length prefix tells the decoder exactly where each piece ends, so it never has to inspect the content at all."
+  }
+}

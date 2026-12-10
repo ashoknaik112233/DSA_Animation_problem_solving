@@ -1,0 +1,16 @@
+{
+  "id": 567,
+  "title": "Permutation in String",
+  "slug": "permutation-in-string",
+  "difficulty": "Medium",
+  "topics": [
+    "sliding-window"
+  ],
+  "pattern": "Fixed window + letter counts",
+  "leetcodeUrl": "https://leetcode.com/problems/permutation-in-string/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Sliding counts update in O(1) per step instead of sorting every window from scratch.",
+    "optimal": "Tracking how many letters already match makes each slide O(1), with no comparison of whole count tables."
+  }
+}

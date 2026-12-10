@@ -1,0 +1,16 @@
+{
+  "id": 153,
+  "title": "Find Minimum in Rotated Sorted Array",
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "difficulty": "Medium",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Binary search against the right end",
+  "leetcodeUrl": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "The minimum is the only place where the order drops, so the scan can stop there instead of reading everything.",
+    "optimal": "Comparing the middle with the right end tells which half holds the drop, halving the range every step."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 875,
+  "title": "Koko Eating Bananas",
+  "slug": "koko-eating-bananas",
+  "difficulty": "Medium",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Binary search on the answer",
+  "leetcodeUrl": "https://leetcode.com/problems/koko-eating-bananas/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "No speed below total ÷ hours can ever work, so starting there skips many hopeless speeds.",
+    "optimal": "If a speed works, every faster speed works too, so the smallest working speed can be binary-searched in O(log max)."
+  }
+}

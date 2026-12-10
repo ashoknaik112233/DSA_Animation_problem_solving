@@ -1,0 +1,16 @@
+{
+  "id": 146,
+  "title": "LRU Cache",
+  "slug": "lru-cache",
+  "difficulty": "Medium",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Hash map + doubly linked list",
+  "leetcodeUrl": "https://leetcode.com/problems/lru-cache/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A dictionary finds keys in O(1); only keeping the usage order is still a slow list operation.",
+    "optimal": "A doubly linked list moves or removes any node in O(1), and the dictionary points straight to that node."
+  }
+}

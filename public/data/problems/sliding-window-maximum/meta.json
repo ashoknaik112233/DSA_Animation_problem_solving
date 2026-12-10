@@ -1,0 +1,16 @@
+{
+  "id": 239,
+  "title": "Sliding Window Maximum",
+  "slug": "sliding-window-maximum",
+  "difficulty": "Hard",
+  "topics": [
+    "sliding-window"
+  ],
+  "pattern": "Monotonic deque",
+  "leetcodeUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A max-heap finds each window's maximum in O(log n) instead of rescanning k values.",
+    "optimal": "A decreasing deque keeps only values that can still become a maximum, so each value is pushed and popped once: O(n)."
+  }
+}

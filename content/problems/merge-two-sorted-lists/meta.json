@@ -1,0 +1,16 @@
+{
+  "id": 21,
+  "title": "Merge Two Sorted Lists",
+  "slug": "merge-two-sorted-lists",
+  "difficulty": "Easy",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Dummy head + splice",
+  "leetcodeUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Merging by comparing heads uses the order the lists already have instead of sorting all values again.",
+    "optimal": "An iterative splice with a dummy head reuses the existing nodes with no recursion: O(1) extra space."
+  }
+}

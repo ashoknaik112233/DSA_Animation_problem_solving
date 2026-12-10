@@ -1,0 +1,16 @@
+{
+  "id": 739,
+  "title": "Daily Temperatures",
+  "slug": "daily-temperatures",
+  "difficulty": "Medium",
+  "topics": [
+    "stack"
+  ],
+  "pattern": "Monotonic stack",
+  "leetcodeUrl": "https://leetcode.com/problems/daily-temperatures/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A stack of days still waiting for a warmer day settles each day the moment its answer appears, instead of scanning ahead from every day.",
+    "optimal": "Scanning from the right and jumping along already-computed answers finds each next warmer day without any extra stack."
+  }
+}

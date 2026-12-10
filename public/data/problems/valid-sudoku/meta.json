@@ -1,0 +1,16 @@
+{
+  "id": 36,
+  "title": "Valid Sudoku",
+  "slug": "valid-sudoku",
+  "difficulty": "Medium",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Seen-sets per row, column and box",
+  "leetcodeUrl": "https://leetcode.com/problems/valid-sudoku/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Checking each row, column and box once with a set replaces re-scanning three lines for every single filled cell.",
+    "optimal": "One pass fills all the row, column and box sets together, so every cell is read exactly once."
+  }
+}

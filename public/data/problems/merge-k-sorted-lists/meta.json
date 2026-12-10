@@ -1,0 +1,17 @@
+{
+  "id": 23,
+  "title": "Merge k Sorted Lists",
+  "slug": "merge-k-sorted-lists",
+  "difficulty": "Hard",
+  "topics": [
+    "linked-list",
+    "heap"
+  ],
+  "pattern": "Min-heap / divide and conquer",
+  "leetcodeUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A min-heap of the k current heads finds the smallest in O(log k) instead of scanning all k heads.",
+    "optimal": "Merging lists in pairs, round after round, also reaches O(N log k) but needs no heap: just O(1) extra space."
+  }
+}

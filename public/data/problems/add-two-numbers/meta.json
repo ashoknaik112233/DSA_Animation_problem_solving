@@ -1,0 +1,16 @@
+{
+  "id": 2,
+  "title": "Add Two Numbers",
+  "slug": "add-two-numbers",
+  "difficulty": "Medium",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Digit-by-digit with carry",
+  "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Adding digit by digit never builds a huge number, so it works where integers have a fixed size.",
+    "optimal": "A loop with a carry and a dummy head does the same digit-by-digit sum without recursion."
+  }
+}

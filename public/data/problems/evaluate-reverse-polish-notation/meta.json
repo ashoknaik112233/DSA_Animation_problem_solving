@@ -1,0 +1,16 @@
+{
+  "id": 150,
+  "title": "Evaluate Reverse Polish Notation",
+  "slug": "evaluate-reverse-polish-notation",
+  "difficulty": "Medium",
+  "topics": [
+    "stack"
+  ],
+  "pattern": "Operand stack",
+  "leetcodeUrl": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Recursion reads each token once instead of rescanning the list for the next operator after every step.",
+    "optimal": "A loop with an explicit stack does the same single pass without recursion, so deep expressions cannot overflow the call stack."
+  }
+}

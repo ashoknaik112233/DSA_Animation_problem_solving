@@ -1,0 +1,16 @@
+{
+  "id": 155,
+  "title": "Min Stack",
+  "slug": "min-stack",
+  "difficulty": "Medium",
+  "topics": [
+    "stack"
+  ],
+  "pattern": "Stack of (value, min so far)",
+  "leetcodeUrl": "https://leetcode.com/problems/min-stack/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A second, sorted list answers getMin instantly, at the cost of a slower push.",
+    "optimal": "Storing the minimum next to every value makes push, pop, top and getMin all O(1)."
+  }
+}

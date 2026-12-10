@@ -1,0 +1,16 @@
+{
+  "id": 141,
+  "title": "Linked List Cycle",
+  "slug": "linked-list-cycle",
+  "difficulty": "Easy",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Fast and slow pointers",
+  "leetcodeUrl": "https://leetcode.com/problems/linked-list-cycle/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A hash set remembers visited nodes in O(1) per check instead of searching a list of them.",
+    "optimal": "A fast pointer gains one node per step on a slow one, so it can only meet it inside a cycle: no memory needed."
+  }
+}

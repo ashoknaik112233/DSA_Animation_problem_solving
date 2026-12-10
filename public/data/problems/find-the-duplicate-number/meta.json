@@ -1,0 +1,17 @@
+{
+  "id": 287,
+  "title": "Find the Duplicate Number",
+  "slug": "find-the-duplicate-number",
+  "difficulty": "Medium",
+  "topics": [
+    "linked-list",
+    "binary-search"
+  ],
+  "pattern": "Cycle detection on indices",
+  "leetcodeUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A set spots the first repeated value in one pass instead of comparing every pair.",
+    "optimal": "Reading nums as 'index → next index' turns the duplicate into the entrance of a cycle, which Floyd's method finds with O(1) space and no changes to the list."
+  }
+}

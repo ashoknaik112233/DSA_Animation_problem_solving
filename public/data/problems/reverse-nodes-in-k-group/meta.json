@@ -1,0 +1,16 @@
+{
+  "id": 25,
+  "title": "Reverse Nodes in k-Group",
+  "slug": "reverse-nodes-in-k-group",
+  "difficulty": "Hard",
+  "topics": [
+    "linked-list"
+  ],
+  "pattern": "Group-wise in-place reversal",
+  "leetcodeUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Reversing links group by group reuses the nodes instead of copying all values into an array and rebuilding.",
+    "optimal": "An iterative loop reverses each group in place without one recursive call per group: O(1) extra space."
+  }
+}
