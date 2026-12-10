@@ -1,0 +1,16 @@
+{
+  "id": 74,
+  "title": "Search a 2D Matrix",
+  "slug": "search-a-2d-matrix",
+  "difficulty": "Medium",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Binary search on a flattened grid",
+  "leetcodeUrl": "https://leetcode.com/problems/search-a-2d-matrix/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Checking each row's last value finds the only row that can hold the target, so only one row is searched.",
+    "optimal": "Read row by row, the grid is one sorted list, so a single binary search over all m·n cells takes O(log(m·n))."
+  }
+}

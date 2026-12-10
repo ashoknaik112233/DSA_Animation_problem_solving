@@ -1,0 +1,16 @@
+{
+  "id": 853,
+  "title": "Car Fleet",
+  "slug": "car-fleet",
+  "difficulty": "Medium",
+  "topics": [
+    "stack"
+  ],
+  "pattern": "Sort by position + arrival times",
+  "leetcodeUrl": "https://leetcode.com/problems/car-fleet/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Sorting from the front car backwards means each car only has to be compared with the fleets already formed ahead of it.",
+    "optimal": "Only the slowest arrival time ahead matters, so one number replaces the whole stack of fleet times."
+  }
+}

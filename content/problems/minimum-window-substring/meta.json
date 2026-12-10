@@ -1,0 +1,16 @@
+{
+  "id": 76,
+  "title": "Minimum Window Substring",
+  "slug": "minimum-window-substring",
+  "difficulty": "Hard",
+  "topics": [
+    "sliding-window"
+  ],
+  "pattern": "Expand–shrink window with need counts",
+  "leetcodeUrl": "https://leetcode.com/problems/minimum-window-substring/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A sliding window reuses counts as it moves instead of re-counting each of the n² substrings.",
+    "optimal": "A single `missing` counter says when the window is valid in O(1), with no full table comparison per step."
+  }
+}

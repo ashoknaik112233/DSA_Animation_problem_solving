@@ -1,0 +1,16 @@
+{
+  "id": 4,
+  "title": "Median of Two Sorted Arrays",
+  "slug": "median-of-two-sorted-arrays",
+  "difficulty": "Hard",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Binary search on the partition",
+  "leetcodeUrl": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Both lists are already sorted, so merging just up to the middle replaces a full sort.",
+    "optimal": "Binary-searching how many values to take from the shorter list finds the median split in O(log min(m, n)) without merging."
+  }
+}

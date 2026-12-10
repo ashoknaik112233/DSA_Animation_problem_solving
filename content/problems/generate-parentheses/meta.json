@@ -1,0 +1,17 @@
+{
+  "id": 22,
+  "title": "Generate Parentheses",
+  "slug": "generate-parentheses",
+  "difficulty": "Medium",
+  "topics": [
+    "stack",
+    "backtracking"
+  ],
+  "pattern": "Backtracking with open/close counts",
+  "leetcodeUrl": "https://leetcode.com/problems/generate-parentheses/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Building strings one character at a time lets us drop a prefix as soon as it closes too many brackets, instead of testing all 2^(2n) strings.",
+    "optimal": "Only adding '(' while opens remain and ')' while it closes something means every branch ends in a valid string: no dead ends at all."
+  }
+}

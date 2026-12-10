@@ -1,0 +1,16 @@
+{
+  "id": 981,
+  "title": "Time Based Key-Value Store",
+  "slug": "time-based-key-value-store",
+  "difficulty": "Medium",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Per-key timeline + binary search",
+  "leetcodeUrl": "https://leetcode.com/problems/time-based-key-value-store/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Grouping entries by key means a lookup only scans that key's history, not every entry ever stored.",
+    "optimal": "Each key's timestamps arrive in increasing order, so the latest one ≤ t is found by binary search in O(log n)."
+  }
+}

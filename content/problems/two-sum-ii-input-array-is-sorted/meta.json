@@ -1,0 +1,16 @@
+{
+  "id": 167,
+  "title": "Two Sum II – Input Array Is Sorted",
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "difficulty": "Medium",
+  "topics": [
+    "two-pointers"
+  ],
+  "pattern": "Converging two pointers",
+  "leetcodeUrl": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Because the list is sorted, the partner of each value can be found by binary search instead of a linear scan.",
+    "optimal": "Two pointers from both ends discard one value per step, so one pass of O(n) with O(1) space is enough."
+  }
+}

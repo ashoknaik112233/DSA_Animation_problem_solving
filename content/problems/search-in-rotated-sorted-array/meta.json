@@ -1,0 +1,16 @@
+{
+  "id": 33,
+  "title": "Search in Rotated Sorted Array",
+  "slug": "search-in-rotated-sorted-array",
+  "difficulty": "Medium",
+  "topics": [
+    "binary-search"
+  ],
+  "pattern": "Binary search on the sorted half",
+  "leetcodeUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Finding the rotation point first turns the problem into an ordinary binary search on one sorted half.",
+    "optimal": "In every middle split one half is sorted, so a single binary search can decide where to go without locating the rotation first."
+  }
+}

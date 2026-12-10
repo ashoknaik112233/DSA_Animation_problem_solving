@@ -1,0 +1,16 @@
+{
+  "id": 42,
+  "title": "Trapping Rain Water",
+  "slug": "trapping-rain-water",
+  "difficulty": "Hard",
+  "topics": [
+    "two-pointers"
+  ],
+  "pattern": "Prefix maxima / two pointers",
+  "leetcodeUrl": "https://leetcode.com/problems/trapping-rain-water/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Precomputing the tallest wall to the left and right of every column removes the inner scans.",
+    "optimal": "Two pointers know which side is lower, so they can settle one column per step without storing the max arrays."
+  }
+}

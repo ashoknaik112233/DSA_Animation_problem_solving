@@ -1,0 +1,16 @@
+{
+  "id": 424,
+  "title": "Longest Repeating Character Replacement",
+  "slug": "longest-repeating-character-replacement",
+  "difficulty": "Medium",
+  "topics": [
+    "sliding-window"
+  ],
+  "pattern": "Window with most-frequent count",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A sliding window reuses the counts of the previous window instead of recounting every substring.",
+    "optimal": "The best frequency never needs to go down, so the window check is O(1) instead of scanning all 26 counts."
+  }
+}

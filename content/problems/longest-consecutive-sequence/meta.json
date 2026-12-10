@@ -1,0 +1,16 @@
+{
+  "id": 128,
+  "title": "Longest Consecutive Sequence",
+  "slug": "longest-consecutive-sequence",
+  "difficulty": "Medium",
+  "topics": [
+    "arrays-hashing"
+  ],
+  "pattern": "Set + start-of-run check",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-consecutive-sequence/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "After sorting, consecutive values sit next to each other, so one scan finds every run.",
+    "optimal": "A set gives O(1) lookups, and counting only from the start of each run means every value is visited a constant number of times."
+  }
+}
