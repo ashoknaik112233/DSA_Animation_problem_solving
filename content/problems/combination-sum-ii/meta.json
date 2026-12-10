@@ -1,0 +1,16 @@
+{
+  "id": 40,
+  "title": "Combination Sum II",
+  "slug": "combination-sum-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Sorted backtracking, each value once",
+  "leetcodeUrl": "https://leetcode.com/problems/combination-sum-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Backtracking abandons a branch as soon as it overshoots, instead of checking all 2ⁿ subsets.",
+    "optimal": "Skipping equal neighbours at the same depth avoids building duplicates, and sorting lets the loop stop at the first value that is too big."
+  }
+}

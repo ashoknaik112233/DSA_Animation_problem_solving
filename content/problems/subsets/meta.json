@@ -1,0 +1,16 @@
+{
+  "id": 78,
+  "title": "Subsets",
+  "slug": "subsets",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Include / exclude backtracking",
+  "leetcodeUrl": "https://leetcode.com/problems/subsets/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Each new subset is built from an existing one by adding a single value, instead of re-reading all n bits of a mask.",
+    "optimal": "Backtracking reuses one path list, adding and removing a value as it goes, so it never stores partial copies it doesn't need."
+  }
+}

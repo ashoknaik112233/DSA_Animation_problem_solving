@@ -1,0 +1,16 @@
+{
+  "id": 79,
+  "title": "Word Search",
+  "slug": "word-search",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Grid DFS with in-place marking",
+  "leetcodeUrl": "https://leetcode.com/problems/word-search/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Stopping a path at the first wrong letter avoids building every path of the word's length.",
+    "optimal": "Marking cells in the board itself replaces a visited set, and a quick letter-count check rejects impossible words before any search."
+  }
+}

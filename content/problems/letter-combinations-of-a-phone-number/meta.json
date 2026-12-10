@@ -1,0 +1,16 @@
+{
+  "id": 17,
+  "title": "Letter Combinations of a Phone Number",
+  "slug": "letter-combinations-of-a-phone-number",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Backtracking over digit groups",
+  "leetcodeUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Extending a list of partial strings avoids recomputing every combination from an odometer counter.",
+    "optimal": "Backtracking keeps a single path and only copies finished strings, so partial combinations are never stored."
+  }
+}

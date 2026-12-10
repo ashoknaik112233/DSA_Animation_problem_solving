@@ -1,0 +1,16 @@
+{
+  "id": 51,
+  "title": "N-Queens",
+  "slug": "n-queens",
+  "difficulty": "Hard",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Row-by-row placement with attack sets",
+  "leetcodeUrl": "https://leetcode.com/problems/n-queens/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Placing one queen per row and checking it immediately prunes bad boards early instead of testing all n! column orders at the end.",
+    "optimal": "Sets of used columns and diagonals make each safety check O(1) instead of comparing with every queen placed so far."
+  }
+}
