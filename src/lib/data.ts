@@ -1,6 +1,9 @@
 import type { LevelKey, Notes, ProblemContent, ProblemMeta, ProblemSummary, Topic } from './types';
 
-const BASE = '/data';
+// BASE_URL is '/' on the site and './' in the self-contained preview build.
+const BASE = `${import.meta.env.BASE_URL}data`;
+// Hosts that refuse to serve .py files get the solutions as .py.txt instead.
+const PY_EXT = (import.meta.env.VITE_PY_EXT as string | undefined) || '.py';
 
 async function getJSON<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -39,7 +42,7 @@ export function loadProblem(slug: string): Promise<ProblemContent> {
   let p = problemCache.get(slug);
   if (!p) {
     const dir = `${BASE}/problems/${encodeURIComponent(slug)}`;
-    const level = (l: LevelKey) => getText(`${dir}/${l}.py`);
+    const level = (l: LevelKey) => getText(`${dir}/${l}${PY_EXT}`);
     p = Promise.all([
       getJSON<ProblemMeta>(`${dir}/meta.json`),
       getText(`${dir}/question.md`),

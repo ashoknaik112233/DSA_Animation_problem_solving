@@ -2,7 +2,7 @@
   "name": "code-flow",
   "private": true,
   "version": "1.0.0",
-  "description": "Code Flow — classic algorithm problems explained in our own words, with every solution animated line by line.",
+  "description": "Code Flow \u2014 classic algorithm problems explained in our own words, with every solution animated line by line.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -12,7 +12,8 @@
     "typecheck": "tsc -b",
     "content": "python3 pipeline/build_index.py",
     "validate": "python3 pipeline/validate.py",
-    "e2e": "node tests/e2e.mjs"
+    "e2e": "node tests/e2e.mjs",
+    "build:preview": "tsc -b && VITE_ROUTER=memory VITE_PY_EXT=.py.txt VITE_PYODIDE_BASE=https://cdn.jsdelivr.net/pyodide/v0.29.5/full/ vite build --mode preview-bundle --outDir dist-preview && node scripts/preview-bundle.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

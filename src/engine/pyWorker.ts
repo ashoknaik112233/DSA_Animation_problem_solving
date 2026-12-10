@@ -67,8 +67,10 @@ function trackDownloads() {
   };
 }
 
-async function init(base: string): Promise<TracerModule> {
+async function init(baseSetting: string): Promise<TracerModule> {
   if (tracer) return tracer;
+  // Allow a relative base (resolved against this worker script) as well as a full URL.
+  const base = new URL(baseSetting, self.location.href).href;
   if (!loading) {
     loading = (async () => {
       progress({ phase: 'download', loaded: 0, total: PYODIDE_EXPECTED_BYTES, message: 'Downloading the Python runtime' });

@@ -24,3 +24,4 @@ pipeline/usage.log
 # misc
 .DS_Store
 tests/screenshots/
+dist-preview/
