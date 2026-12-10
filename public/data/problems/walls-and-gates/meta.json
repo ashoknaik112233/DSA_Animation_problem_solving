@@ -1,0 +1,16 @@
+{
+  "id": 286,
+  "title": "Walls and Gates",
+  "slug": "walls-and-gates",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Multi-source BFS",
+  "leetcodeUrl": "https://leetcode.com/problems/walls-and-gates/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Searching outward from the few gates, instead of from every room, cuts the number of searches.",
+    "optimal": "Starting one BFS from all gates at once reaches every room first along its shortest route, so each room is filled exactly once."
+  }
+}

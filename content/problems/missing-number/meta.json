@@ -1,0 +1,16 @@
+{
+  "id": 268,
+  "title": "Missing Number",
+  "slug": "missing-number",
+  "difficulty": "Easy",
+  "topics": [
+    "bit-manipulation"
+  ],
+  "pattern": "XOR with indices",
+  "leetcodeUrl": "https://leetcode.com/problems/missing-number/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A set makes each membership check O(1) instead of scanning the list for every number.",
+    "optimal": "XOR-ing all indices and values cancels every number that is present, leaving the missing one with O(1) memory."
+  }
+}

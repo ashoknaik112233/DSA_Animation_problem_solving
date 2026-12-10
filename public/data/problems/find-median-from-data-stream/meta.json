@@ -1,0 +1,16 @@
+{
+  "id": 295,
+  "title": "Find Median from Data Stream",
+  "slug": "find-median-from-data-stream",
+  "difficulty": "Hard",
+  "topics": [
+    "heap"
+  ],
+  "pattern": "Two balanced heaps",
+  "leetcodeUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A list kept sorted on insert gives the median instantly, instead of sorting before every query.",
+    "optimal": "Two heaps keep the smaller and larger halves separate, so adding is O(log n) and the median is read from the two tops."
+  }
+}

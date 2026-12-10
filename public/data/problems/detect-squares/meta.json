@@ -1,0 +1,16 @@
+{
+  "id": 2013,
+  "title": "Detect Squares",
+  "slug": "detect-squares",
+  "difficulty": "Medium",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Count points, enumerate diagonals",
+  "leetcodeUrl": "https://leetcode.com/problems/detect-squares/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A counter of points makes each corner lookup O(1) instead of scanning the whole list of points.",
+    "optimal": "Only points in the query's column can share its side, so the count scans one column instead of every point."
+  }
+}

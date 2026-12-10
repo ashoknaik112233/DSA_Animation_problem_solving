@@ -1,0 +1,16 @@
+{
+  "id": 787,
+  "title": "Cheapest Flights Within K Stops",
+  "slug": "cheapest-flights-within-k-stops",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Bellman-Ford with a stop limit",
+  "leetcodeUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Relaxing all flights k + 1 times computes every best price with a bounded number of legs, instead of enumerating every route.",
+    "optimal": "A heap ordered by price reaches the destination along the cheapest valid route first, and skips states that cannot improve on fewer stops."
+  }
+}

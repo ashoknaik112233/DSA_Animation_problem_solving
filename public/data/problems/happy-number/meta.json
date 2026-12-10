@@ -1,0 +1,16 @@
+{
+  "id": 202,
+  "title": "Happy Number",
+  "slug": "happy-number",
+  "difficulty": "Easy",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Cycle detection",
+  "leetcodeUrl": "https://leetcode.com/problems/happy-number/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A set answers 'seen this number before?' in O(1) instead of scanning a list.",
+    "optimal": "Floyd's tortoise and hare detects the cycle with two pointers and no memory at all."
+  }
+}

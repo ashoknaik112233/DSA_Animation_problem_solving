@@ -1,0 +1,16 @@
+{
+  "id": 215,
+  "title": "Kth Largest Element in an Array",
+  "slug": "kth-largest-element-in-an-array",
+  "difficulty": "Medium",
+  "topics": [
+    "heap"
+  ],
+  "pattern": "Quickselect",
+  "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A min-heap of size k keeps only the k largest values: O(n log k) instead of sorting everything.",
+    "optimal": "Quickselect throws away the side of each partition that cannot contain the answer: O(n) on average."
+  }
+}

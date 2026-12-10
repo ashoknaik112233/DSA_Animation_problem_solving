@@ -1,0 +1,16 @@
+{
+  "id": 46,
+  "title": "Permutations",
+  "slug": "permutations",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Backtracking with used flags / swaps",
+  "leetcodeUrl": "https://leetcode.com/problems/permutations/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Building orders position by position and skipping used values avoids generating all nⁿ sequences and filtering them.",
+    "optimal": "Swapping values in place marks 'used' by position, so no separate used-list or membership checks are needed."
+  }
+}

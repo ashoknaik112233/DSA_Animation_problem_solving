@@ -1,0 +1,16 @@
+{
+  "id": 90,
+  "title": "Subsets II",
+  "slug": "subsets-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Sort + skip duplicates at the same depth",
+  "leetcodeUrl": "https://leetcode.com/problems/subsets-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Backtracking skips branches as soon as a subset repeats, instead of generating all 2ⁿ masks and sorting each one.",
+    "optimal": "After sorting, skipping a value equal to its left neighbour at the same depth means duplicates are never built, so no set is needed."
+  }
+}

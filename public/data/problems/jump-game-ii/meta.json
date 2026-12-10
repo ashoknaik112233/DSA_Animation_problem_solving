@@ -1,0 +1,16 @@
+{
+  "id": 45,
+  "title": "Jump Game II",
+  "slug": "jump-game-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy"
+  ],
+  "pattern": "BFS levels over a range",
+  "leetcodeUrl": "https://leetcode.com/problems/jump-game-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A table of fewest jumps per stone avoids re-exploring every route.",
+    "optimal": "Treating each jump as a BFS level over a contiguous window of stones finds the answer in one left-to-right pass."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 54,
+  "title": "Spiral Matrix",
+  "slug": "spiral-matrix",
+  "difficulty": "Medium",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Shrinking boundaries",
+  "leetcodeUrl": "https://leetcode.com/problems/spiral-matrix/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Walking with a direction and a visited set avoids rebuilding and rotating the remaining matrix after every row.",
+    "optimal": "Four shrinking boundaries replace the visited set, so the walk needs O(1) extra memory."
+  }
+}

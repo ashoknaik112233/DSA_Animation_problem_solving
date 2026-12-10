@@ -1,0 +1,16 @@
+{
+  "id": 416,
+  "title": "Partition Equal Subset Sum",
+  "slug": "partition-equal-subset-sum",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "0/1 knapsack (reachable sums)",
+  "leetcodeUrl": "https://leetcode.com/problems/partition-equal-subset-sum/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (index, remaining) solves each state once instead of trying all 2ⁿ subsets.",
+    "optimal": "Packing every reachable sum into the bits of one integer updates all sums with a single shift-and-or per number."
+  }
+}

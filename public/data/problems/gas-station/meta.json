@@ -1,0 +1,16 @@
+{
+  "id": 134,
+  "title": "Gas Station",
+  "slug": "gas-station",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy"
+  ],
+  "pattern": "Running balance reset",
+  "leetcodeUrl": "https://leetcode.com/problems/gas-station/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Prefix sums show the answer is the station right after the lowest running balance, with no simulation per start.",
+    "optimal": "A single pass that resets the start whenever the tank goes negative finds the same station with O(1) memory."
+  }
+}

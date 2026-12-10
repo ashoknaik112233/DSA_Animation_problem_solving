@@ -1,0 +1,16 @@
+{
+  "id": 66,
+  "title": "Plus One",
+  "slug": "plus-one",
+  "difficulty": "Easy",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Carry from the end",
+  "leetcodeUrl": "https://leetcode.com/problems/plus-one/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Adding digit by digit with a carry works for numbers of any length without converting to an integer and back.",
+    "optimal": "Changing digits in place and stopping at the first digit that isn't 9 usually touches only one digit."
+  }
+}

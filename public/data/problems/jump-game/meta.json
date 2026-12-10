@@ -1,0 +1,16 @@
+{
+  "id": 55,
+  "title": "Jump Game",
+  "slug": "jump-game",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy"
+  ],
+  "pattern": "Greedy farthest reach",
+  "leetcodeUrl": "https://leetcode.com/problems/jump-game/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A table of reachable positions decides each index once instead of exploring every jump sequence.",
+    "optimal": "Tracking only the farthest index reachable so far answers the question in one pass with O(1) memory."
+  }
+}

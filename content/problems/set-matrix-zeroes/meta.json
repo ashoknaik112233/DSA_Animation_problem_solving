@@ -1,0 +1,16 @@
+{
+  "id": 73,
+  "title": "Set Matrix Zeroes",
+  "slug": "set-matrix-zeroes",
+  "difficulty": "Medium",
+  "topics": [
+    "math"
+  ],
+  "pattern": "First row/column as markers",
+  "leetcodeUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Remembering only which rows and columns hold a zero needs O(m + n) memory instead of a full copy.",
+    "optimal": "Storing those markers in the matrix's own first row and column brings the extra memory down to O(1)."
+  }
+}

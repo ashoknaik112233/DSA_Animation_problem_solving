@@ -1,0 +1,16 @@
+{
+  "id": 10,
+  "title": "Regular Expression Matching",
+  "slug": "regular-expression-matching",
+  "difficulty": "Hard",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "2-D DP over string and pattern",
+  "leetcodeUrl": "https://leetcode.com/problems/regular-expression-matching/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (i, j) solves each (text position, pattern position) pair once instead of re-trying every way a star could match.",
+    "optimal": "A bottom-up table removes the recursion and fills each cell from at most three neighbours."
+  }
+}

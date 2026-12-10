@@ -1,0 +1,16 @@
+{
+  "id": 994,
+  "title": "Rotting Oranges",
+  "slug": "rotting-oranges",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Multi-source BFS",
+  "leetcodeUrl": "https://leetcode.com/problems/rotting-oranges/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Rotting cells in place from a list of fresh neighbours avoids copying the whole grid every minute.",
+    "optimal": "A queue seeded with every rotten orange spreads the rot level by level, touching each cell once instead of rescanning the grid each minute."
+  }
+}

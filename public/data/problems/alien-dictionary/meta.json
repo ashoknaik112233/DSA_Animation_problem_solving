@@ -1,0 +1,16 @@
+{
+  "id": 269,
+  "title": "Alien Dictionary",
+  "slug": "alien-dictionary",
+  "difficulty": "Hard",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Topological sort of letters",
+  "leetcodeUrl": "https://leetcode.com/problems/alien-dictionary/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Building letter-before-letter edges and sorting them topologically avoids trying every possible ordering of the alphabet.",
+    "optimal": "Kahn's algorithm produces the order iteratively from in-degrees, and an incomplete result directly signals a contradiction."
+  }
+}

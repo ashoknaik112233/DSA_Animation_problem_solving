@@ -1,0 +1,16 @@
+{
+  "id": 746,
+  "title": "Min Cost Climbing Stairs",
+  "slug": "min-cost-climbing-stairs",
+  "difficulty": "Easy",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "1-D dynamic programming",
+  "leetcodeUrl": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Remembering the best cost from each step means every step is solved once instead of exponentially many times.",
+    "optimal": "Each answer only depends on the next two steps, so two variables replace the whole table."
+  }
+}

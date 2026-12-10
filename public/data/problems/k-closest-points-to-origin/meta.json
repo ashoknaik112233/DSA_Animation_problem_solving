@@ -1,0 +1,16 @@
+{
+  "id": 973,
+  "title": "K Closest Points to Origin",
+  "slug": "k-closest-points-to-origin",
+  "difficulty": "Medium",
+  "topics": [
+    "heap"
+  ],
+  "pattern": "Bounded max-heap / quickselect",
+  "leetcodeUrl": "https://leetcode.com/problems/k-closest-points-to-origin/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A max-heap of size k keeps only candidates, so the work is O(n log k) instead of sorting every point.",
+    "optimal": "Quickselect partitions around a pivot and only recurses into one side: O(n) on average."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": 7,
+  "title": "Reverse Integer",
+  "slug": "reverse-integer",
+  "difficulty": "Medium",
+  "topics": [
+    "bit-manipulation",
+    "math"
+  ],
+  "pattern": "Pop digits with overflow check",
+  "leetcodeUrl": "https://leetcode.com/problems/reverse-integer/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Popping digits with % and // avoids building and reversing a string.",
+    "optimal": "Checking the 32-bit limit before each multiply-by-10 means the value can never overflow, even in fixed-width languages."
+  }
+}

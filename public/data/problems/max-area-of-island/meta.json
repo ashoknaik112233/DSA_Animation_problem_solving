@@ -1,0 +1,16 @@
+{
+  "id": 695,
+  "title": "Max Area of Island",
+  "slug": "max-area-of-island",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Grid flood fill with size",
+  "leetcodeUrl": "https://leetcode.com/problems/max-area-of-island/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A shared visited set measures each island once, instead of re-measuring it from every one of its cells.",
+    "optimal": "Sinking cells in place removes the visited set entirely; the DFS returns the size directly."
+  }
+}

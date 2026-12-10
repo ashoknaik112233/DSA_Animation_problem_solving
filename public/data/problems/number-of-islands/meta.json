@@ -1,0 +1,16 @@
+{
+  "id": 200,
+  "title": "Number of Islands",
+  "slug": "number-of-islands",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Grid flood fill",
+  "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "One flood fill per island visits each land cell once, instead of re-sweeping the whole grid until labels settle.",
+    "optimal": "Sinking land in place ('1' → '0') replaces the visited set, so the only extra memory is the recursion stack."
+  }
+}

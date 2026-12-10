@@ -1,0 +1,16 @@
+{
+  "id": 190,
+  "title": "Reverse Bits",
+  "slug": "reverse-bits",
+  "difficulty": "Easy",
+  "topics": [
+    "bit-manipulation"
+  ],
+  "pattern": "Bit swaps by halves",
+  "leetcodeUrl": "https://leetcode.com/problems/reverse-bits/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Moving bits with shifts avoids building and reversing a 32-character string.",
+    "optimal": "Swapping halves, then quarters, and so on reverses all 32 bits in 5 mask-and-shift steps."
+  }
+}

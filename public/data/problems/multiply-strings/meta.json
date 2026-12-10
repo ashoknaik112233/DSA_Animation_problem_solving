@@ -1,0 +1,16 @@
+{
+  "id": 43,
+  "title": "Multiply Strings",
+  "slug": "multiply-strings",
+  "difficulty": "Medium",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Grade-school multiplication by position",
+  "leetcodeUrl": "https://leetcode.com/problems/multiply-strings/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Multiplying digit by digit works on numbers of any size without converting the whole string to an integer.",
+    "optimal": "Adding every digit product straight into its final position (i + j + 1) avoids building and adding partial-product strings."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 647,
+  "title": "Palindromic Substrings",
+  "slug": "palindromic-substrings",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Expand around centre (count)",
+  "leetcodeUrl": "https://leetcode.com/problems/palindromic-substrings/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A table built from shorter palindromes decides each substring in O(1) instead of reversing it.",
+    "optimal": "Each successful expansion step around a centre is exactly one palindrome, so counting expansions needs no table."
+  }
+}

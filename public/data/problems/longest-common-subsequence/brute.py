@@ -1,0 +1,20 @@
+# Brute force: recursion, branch on every mismatch
+# Time: O(2^(m + n))
+# Space: O(m + n)
+
+
+def solve(text1, text2):
+    def lcs(i, j):
+        if i == len(text1) or j == len(text2):
+            return 0
+        if text1[i] == text2[j]:
+            return 1 + lcs(i + 1, j + 1)
+        return max(lcs(i + 1, j), lcs(i, j + 1))
+
+    return lcs(0, 0)
+
+
+# ---- cases ----
+cases = [{'input': {'text1': 'brick', 'text2': 'rock'}, 'expected': 3},
+ {'input': {'text1': 'abc', 'text2': 'xyz'}, 'expected': 0},
+ {'input': {'text1': 'aa', 'text2': 'a'}, 'expected': 1}]

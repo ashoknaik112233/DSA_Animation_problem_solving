@@ -1,0 +1,16 @@
+{
+  "id": 1899,
+  "title": "Merge Triplets to Form Target Triplet",
+  "slug": "merge-triplets-to-form-target-triplet",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy"
+  ],
+  "pattern": "Filter then combine",
+  "leetcodeUrl": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Looking separately for one usable triplet per coordinate avoids trying every subset of triplets.",
+    "optimal": "Merging every usable triplet at once in a single pass gives the largest reachable triplet, which is all that matters."
+  }
+}

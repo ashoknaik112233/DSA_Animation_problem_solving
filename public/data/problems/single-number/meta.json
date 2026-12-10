@@ -1,0 +1,16 @@
+{
+  "id": 136,
+  "title": "Single Number",
+  "slug": "single-number",
+  "difficulty": "Easy",
+  "topics": [
+    "bit-manipulation"
+  ],
+  "pattern": "XOR cancels pairs",
+  "leetcodeUrl": "https://leetcode.com/problems/single-number/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A set adds and removes each value in O(1) instead of counting it with a full scan.",
+    "optimal": "XOR of a value with itself is 0, so XOR-ing everything leaves just the single one, with O(1) memory."
+  }
+}

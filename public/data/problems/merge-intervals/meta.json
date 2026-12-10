@@ -1,0 +1,16 @@
+{
+  "id": 56,
+  "title": "Merge Intervals",
+  "slug": "merge-intervals",
+  "difficulty": "Medium",
+  "topics": [
+    "intervals"
+  ],
+  "pattern": "Sort then sweep",
+  "leetcodeUrl": "https://leetcode.com/problems/merge-intervals/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "After sorting by start, only the last merged interval can overlap the next one, so one pass replaces repeated pair checks.",
+    "optimal": "Writing merged intervals back into the sorted list with a write pointer needs no separate output list."
+  }
+}

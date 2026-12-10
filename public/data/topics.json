@@ -68,7 +68,7 @@
     "blurb": "Prefix trees for words and autocomplete.",
     "order": 7,
     "count": 3,
-    "contentCount": 0,
+    "contentCount": 3,
     "coreCount": 3
   },
   {
@@ -77,7 +77,7 @@
     "blurb": "Always know the smallest or largest so far.",
     "order": 8,
     "count": 9,
-    "contentCount": 2,
+    "contentCount": 9,
     "coreCount": 9
   },
   {
@@ -85,36 +85,36 @@
     "name": "Backtracking",
     "blurb": "Choose, explore, un-choose.",
     "order": 9,
-    "count": 10,
-    "contentCount": 1,
-    "coreCount": 10
+    "count": 11,
+    "contentCount": 11,
+    "coreCount": 11
   },
   {
     "slug": "graphs",
     "name": "Graphs",
     "blurb": "BFS, DFS, topological order, shortest paths.",
     "order": 10,
-    "count": 19,
-    "contentCount": 0,
-    "coreCount": 19
+    "count": 20,
+    "contentCount": 20,
+    "coreCount": 20
   },
   {
     "slug": "dp",
     "name": "Dynamic Programming",
     "blurb": "Reuse answers to smaller subproblems.",
     "order": 11,
-    "count": 25,
-    "contentCount": 3,
-    "coreCount": 25
+    "count": 26,
+    "contentCount": 26,
+    "coreCount": 26
   },
   {
     "slug": "greedy",
     "name": "Greedy",
     "blurb": "Take the locally best step and prove it is safe.",
     "order": 12,
-    "count": 8,
-    "contentCount": 1,
-    "coreCount": 8
+    "count": 9,
+    "contentCount": 9,
+    "coreCount": 9
   },
   {
     "slug": "intervals",
@@ -122,7 +122,7 @@
     "blurb": "Sort by start, then merge or sweep.",
     "order": 13,
     "count": 6,
-    "contentCount": 0,
+    "contentCount": 6,
     "coreCount": 6
   },
   {
@@ -130,9 +130,9 @@
     "name": "Math & Geometry",
     "blurb": "Matrices, number tricks and simulation.",
     "order": 14,
-    "count": 8,
-    "contentCount": 0,
-    "coreCount": 8
+    "count": 9,
+    "contentCount": 9,
+    "coreCount": 9
   },
   {
     "slug": "bit-manipulation",
@@ -140,7 +140,7 @@
     "blurb": "XOR, masks and shifts.",
     "order": 15,
     "count": 7,
-    "contentCount": 0,
+    "contentCount": 7,
     "coreCount": 7
   }
 ]

@@ -1,0 +1,16 @@
+{
+  "id": 191,
+  "title": "Number of 1 Bits",
+  "slug": "number-of-1-bits",
+  "difficulty": "Easy",
+  "topics": [
+    "bit-manipulation"
+  ],
+  "pattern": "Clear the lowest set bit",
+  "leetcodeUrl": "https://leetcode.com/problems/number-of-1-bits/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Stopping when the number reaches zero skips the leading zero bits instead of always checking all 32.",
+    "optimal": "`n & (n - 1)` removes one set bit per step, so the loop runs only as many times as there are 1s."
+  }
+}

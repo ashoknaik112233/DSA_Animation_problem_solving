@@ -1,0 +1,16 @@
+{
+  "id": 39,
+  "title": "Combination Sum",
+  "slug": "combination-sum",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking"
+  ],
+  "pattern": "Backtracking with reuse",
+  "leetcodeUrl": "https://leetcode.com/problems/combination-sum/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Only choosing values from the current index onward builds each combination once, with no duplicate orderings to filter out.",
+    "optimal": "With the candidates sorted, the loop stops at the first value that overshoots, cutting whole branches."
+  }
+}

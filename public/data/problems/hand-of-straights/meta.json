@@ -1,0 +1,16 @@
+{
+  "id": 846,
+  "title": "Hand of Straights",
+  "slug": "hand-of-straights",
+  "difficulty": "Medium",
+  "topics": [
+    "greedy"
+  ],
+  "pattern": "Smallest card starts a group",
+  "leetcodeUrl": "https://leetcode.com/problems/hand-of-straights/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Counting cards in a dictionary makes removing a card O(1) instead of searching a list.",
+    "optimal": "Removing all copies of the smallest value at once (by its count) handles a whole run of identical groups in one step."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": 371,
+  "title": "Sum of Two Integers",
+  "slug": "sum-of-two-integers",
+  "difficulty": "Medium",
+  "topics": [
+    "bit-manipulation"
+  ],
+  "pattern": "XOR + carry",
+  "leetcodeUrl": "https://leetcode.com/problems/sum-of-two-integers/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Adding bit by bit with a ripple carry takes 32 steps regardless of the values, instead of |b| single increments.",
+    "optimal": "XOR adds without carrying and AND-shift finds the carries; repeating until no carry is left usually takes only a few rounds."
+  }
+}

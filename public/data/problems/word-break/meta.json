@@ -1,0 +1,16 @@
+{
+  "id": 139,
+  "title": "Word Break",
+  "slug": "word-break",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "DP over prefixes",
+  "leetcodeUrl": "https://leetcode.com/problems/word-break/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo remembers whether each suffix can be split, so no suffix is explored twice.",
+    "optimal": "A bottom-up table that only tries word lengths that exist in the dictionary avoids recursion and needless slices."
+  }
+}

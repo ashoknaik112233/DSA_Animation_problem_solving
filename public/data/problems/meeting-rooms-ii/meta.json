@@ -1,0 +1,16 @@
+{
+  "id": 253,
+  "title": "Meeting Rooms II",
+  "slug": "meeting-rooms-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "intervals"
+  ],
+  "pattern": "Sweep line over starts and ends",
+  "leetcodeUrl": "https://leetcode.com/problems/meeting-rooms-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A min-heap of end times re-uses the room that frees up first instead of checking every minute.",
+    "optimal": "Two sorted lists of starts and ends give the same count with a simple two-pointer sweep and no heap."
+  }
+}

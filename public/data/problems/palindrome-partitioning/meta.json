@@ -1,0 +1,17 @@
+{
+  "id": 131,
+  "title": "Palindrome Partitioning",
+  "slug": "palindrome-partitioning",
+  "difficulty": "Medium",
+  "topics": [
+    "backtracking",
+    "dp"
+  ],
+  "pattern": "Backtracking over palindromic prefixes",
+  "leetcodeUrl": "https://leetcode.com/problems/palindrome-partitioning/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Cutting only after a palindromic piece abandons bad partitions early instead of building all 2ⁿ⁻¹ of them.",
+    "optimal": "A precomputed palindrome table answers 'is s[i..j] a palindrome?' in O(1) instead of re-checking characters."
+  }
+}

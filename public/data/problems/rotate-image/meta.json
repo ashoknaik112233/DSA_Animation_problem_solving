@@ -1,0 +1,16 @@
+{
+  "id": 48,
+  "title": "Rotate Image",
+  "slug": "rotate-image",
+  "difficulty": "Medium",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Transpose + reverse / four-way swap",
+  "leetcodeUrl": "https://leetcode.com/problems/rotate-image/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Transposing and then reversing each row rotates the picture in place, with no second matrix.",
+    "optimal": "Moving four cells at a time around each ring does the rotation in a single pass over a quarter of the matrix."
+  }
+}

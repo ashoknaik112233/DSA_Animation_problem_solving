@@ -1,0 +1,16 @@
+{
+  "id": 127,
+  "title": "Word Ladder",
+  "slug": "word-ladder",
+  "difficulty": "Hard",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "BFS over word patterns",
+  "leetcodeUrl": "https://leetcode.com/problems/word-ladder/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Grouping words by wildcard pattern (c*ld) finds neighbours by lookup instead of comparing each word with every other word.",
+    "optimal": "Searching from both ends at once, always expanding the smaller frontier, explores far fewer words before the two searches meet."
+  }
+}

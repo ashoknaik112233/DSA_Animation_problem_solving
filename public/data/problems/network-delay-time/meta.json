@@ -1,0 +1,16 @@
+{
+  "id": 743,
+  "title": "Network Delay Time",
+  "slug": "network-delay-time",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Dijkstra's shortest paths",
+  "leetcodeUrl": "https://leetcode.com/problems/network-delay-time/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Dijkstra settles each node once at its final distance, instead of relaxing every edge in up to n - 1 rounds.",
+    "optimal": "A heap finds the next closest node in O(log n) instead of scanning all nodes."
+  }
+}

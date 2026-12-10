@@ -1,0 +1,16 @@
+{
+  "id": 50,
+  "title": "Pow(x, n)",
+  "slug": "powx-n",
+  "difficulty": "Medium",
+  "topics": [
+    "math"
+  ],
+  "pattern": "Fast exponentiation",
+  "leetcodeUrl": "https://leetcode.com/problems/powx-n/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Halving the exponent at every step needs O(log n) multiplications instead of n.",
+    "optimal": "Reading the exponent's bits in a loop does the same squaring without recursion."
+  }
+}

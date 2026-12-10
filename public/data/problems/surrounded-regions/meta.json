@@ -1,0 +1,16 @@
+{
+  "id": 130,
+  "title": "Surrounded Regions",
+  "slug": "surrounded-regions",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Border flood fill, then sweep",
+  "leetcodeUrl": "https://leetcode.com/problems/surrounded-regions/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Exploring each region once (with a shared visited set) avoids re-exploring it from every one of its cells.",
+    "optimal": "Marking everything connected to the border first means one final sweep decides every cell, with no per-region bookkeeping."
+  }
+}

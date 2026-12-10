@@ -1,0 +1,16 @@
+{
+  "id": 703,
+  "title": "Kth Largest Element in a Stream",
+  "slug": "kth-largest-element-in-a-stream",
+  "difficulty": "Easy",
+  "topics": [
+    "heap"
+  ],
+  "pattern": "Min-heap of size k",
+  "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Keeping the scores sorted with a binary-search insert avoids re-sorting everything after each new score.",
+    "optimal": "A min-heap holding only the top k scores answers in O(1) and updates in O(log k)."
+  }
+}

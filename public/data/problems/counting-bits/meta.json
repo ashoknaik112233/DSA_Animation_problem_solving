@@ -1,0 +1,16 @@
+{
+  "id": 338,
+  "title": "Counting Bits",
+  "slug": "counting-bits",
+  "difficulty": "Easy",
+  "topics": [
+    "bit-manipulation"
+  ],
+  "pattern": "DP on bits",
+  "leetcodeUrl": "https://leetcode.com/problems/counting-bits/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Clearing one set bit per step only loops once per 1 bit instead of over every bit position.",
+    "optimal": "The bit count of i equals the count of i >> 1 plus its last bit, so each answer is one lookup."
+  }
+}

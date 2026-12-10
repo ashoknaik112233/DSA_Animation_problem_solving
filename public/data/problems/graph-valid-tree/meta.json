@@ -1,0 +1,16 @@
+{
+  "id": 261,
+  "title": "Graph Valid Tree",
+  "slug": "graph-valid-tree",
+  "difficulty": "Medium",
+  "topics": [
+    "graphs"
+  ],
+  "pattern": "Edge count + union-find",
+  "leetcodeUrl": "https://leetcode.com/problems/graph-valid-tree/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A single DFS that remembers each node's parent finds a cycle and checks connectivity at once, instead of one search per edge.",
+    "optimal": "A tree has exactly n - 1 edges, so with that checked first, union-find only has to confirm there is no cycle."
+  }
+}
