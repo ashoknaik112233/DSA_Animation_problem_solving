@@ -335,7 +335,7 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
                     {'{}'}
                   </span>
                   <span className="min-w-0">
-                    <span className={`block text-sm font-semibold leading-tight ${mine ? 'text-brand' : ''}`}>Your code</span>
+                    <span className={`block truncate text-sm font-semibold leading-tight ${mine ? 'text-brand' : ''}`}>Your code</span>
                     <span className="block truncate font-mono text-[11px] leading-tight text-muted">
                       {mineTrace ? `${stepLabel(mineTrace)} step${mineTrace.steps.length === 1 ? '' : 's'}` : 'write & animate'}
                     </span>

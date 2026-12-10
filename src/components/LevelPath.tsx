@@ -42,7 +42,7 @@ export function LevelPath({ active, onSelect, complexity, done, steps, extra }: 
               {done[l] ? <CheckIcon size={13} /> : i + 1}
             </span>
             <span className="min-w-0">
-              <span className={`block text-sm font-semibold leading-tight ${isActive ? TEXT[l] : ''}`}>{LEVEL_LABEL[l]}</span>
+              <span className={`block truncate text-sm font-semibold leading-tight ${isActive ? TEXT[l] : ''}`}>{LEVEL_LABEL[l]}</span>
               <span className="block truncate font-mono text-[11px] leading-tight text-muted">
                 {complexity[l].time ?? '–'}
                 {steps[l] && <span className={extra ? 'hidden 2xl:inline' : ''}> · {steps[l]} steps</span>}
