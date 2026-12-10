@@ -39,6 +39,8 @@ Open http://localhost:5173. Other scripts:
 | `npm run content` | Rebuild `public/data/` from `content/` (`pipeline/build_index.py`) |
 | `npm run validate` | Run every solution against its cases (`pipeline/validate.py`) |
 | `npm run e2e` | Playwright check: every problem × level traces and animates to the expected answer |
+| `npm test` | Unit tests (Vitest) for the learner-code runner, example parsing, hints, station tracking and backups |
+| `npm run lint` | ESLint (TypeScript and React hooks rules) |
 
 The e2e test expects `npm run preview` to be running. In an environment that
 cannot reach jsDelivr, run it with `LOCAL_PYODIDE=1` to serve Pyodide from
@@ -47,6 +49,9 @@ cannot reach jsDelivr, run it with `LOCAL_PYODIDE=1` to serve Pyodide from
 ```bash
 LOCAL_PYODIDE=1 npm run e2e
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, type-check, unit tests,
+`npm run validate` and the build on every pull request and on pushes to `main`.
 
 ## Project layout
 
