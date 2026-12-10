@@ -1,5 +1,5 @@
 /**
- * Back up and restore everything Code Flow keeps in this browser: progress,
+ * Back up and restore everything Mindora keeps in this browser: progress,
  * bookmarks, the learner's own code, the chosen roadmap station and theme.
  * There are no accounts, so a backup file is how progress moves to another
  * browser or survives clearing site data.
@@ -7,13 +7,15 @@
 import { progressStore } from './progress';
 
 const PREFIX = 'codeflow:';
-const APP = 'code-flow';
+const APP = 'mindora';
+/** Backups made before the rename to Mindora. */
+const OLD_APPS = ['code-flow'];
 const VERSION = 1;
 /** Refuse anything larger: a real backup is a few kilobytes. */
 const MAX_BYTES = 5_000_000;
 
 interface BackupFile {
-  app: typeof APP;
+  app: string;
   version: number;
   exportedAt: string;
   data: Record<string, string>;
@@ -37,7 +39,7 @@ export function downloadBackup() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `code-flow-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `mindora-progress-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -46,19 +48,19 @@ export function downloadBackup() {
 
 /** Check a parsed file and return its data, or an error message. */
 export function parseBackup(text: string): { data?: Record<string, string>; error?: string } {
-  if (text.length > MAX_BYTES) return { error: 'This file is too large to be a Code Flow backup.' };
+  if (text.length > MAX_BYTES) return { error: 'This file is too large to be a Mindora backup.' };
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { error: 'This file is not a Code Flow backup (it is not valid JSON).' };
+    return { error: 'This file is not a Mindora backup (it is not valid JSON).' };
   }
   const f = parsed as Partial<BackupFile> | null;
-  if (!f || f.app !== APP || typeof f.data !== 'object' || f.data === null || Array.isArray(f.data)) {
-    return { error: 'This file is not a Code Flow backup.' };
+  if (!f || (f.app !== APP && !OLD_APPS.includes(f.app ?? '')) || typeof f.data !== 'object' || f.data === null || Array.isArray(f.data)) {
+    return { error: 'This file is not a Mindora backup.' };
   }
   if (typeof f.version !== 'number' || f.version > VERSION) {
-    return { error: 'This backup was made by a newer version of Code Flow.' };
+    return { error: 'This backup was made by a newer version of Mindora.' };
   }
   const data: Record<string, string> = {};
   for (const [k, v] of Object.entries(f.data)) {
@@ -68,7 +70,7 @@ export function parseBackup(text: string): { data?: Record<string, string>; erro
   return { data };
 }
 
-/** Replace this browser's Code Flow data with a backup. Returns the number of entries restored. */
+/** Replace this browser's Mindora data with a backup. Returns the number of entries restored. */
 export function restoreBackup(data: Record<string, string>): number {
   for (const key of Object.keys(collect())) localStorage.removeItem(key);
   for (const [k, v] of Object.entries(data)) localStorage.setItem(k, v);

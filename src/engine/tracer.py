@@ -1,4 +1,4 @@
-"""Code Flow line tracer.
+"""Mindora line tracer.
 
 Runs a solution module's ``solve(**kwargs)`` under ``sys.settrace`` and
 records one step per executed line, with a JSON-friendly snapshot of the

@@ -1,8 +1,8 @@
 {
-  "name": "code-flow",
+  "name": "mindora",
   "private": true,
   "version": "1.0.0",
-  "description": "Code Flow — classic algorithm problems explained in our own words, with every solution animated line by line.",
+  "description": "Mindora — classic algorithm problems explained in our own words, with every solution animated line by line.",
   "license": "MIT",
   "type": "module",
   "scripts": {

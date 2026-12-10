@@ -1,4 +1,4 @@
-"""Shared paths and helpers for the Code Flow content pipeline."""
+"""Shared paths and helpers for the Mindora content pipeline."""
 
 from __future__ import annotations
 

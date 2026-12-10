@@ -21,11 +21,14 @@ function PageFallback() {
 
 // The preview build runs inside a sandboxed frame without real URLs, so it
 // keeps the route in memory instead.
-const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+const memory = import.meta.env.VITE_ROUTER === 'memory';
+// On GitHub Pages the site lives under /<repo>/; the router needs that prefix.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
 export default function App() {
+  const Router = memory ? MemoryRouter : BrowserRouter;
   return (
-    <Router>
+    <Router {...(memory ? {} : { basename })}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

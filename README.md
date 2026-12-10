@@ -1,17 +1,19 @@
-# Code Flow
+# Mindora
 
 Classic algorithm problems, explained in our own words, with every solution
 (**Brute → Better → Optimal**) run and animated line by line in the browser.
 
 - 16-station roadmap with progress rings, topic pages, a filterable list of
   every problem and Ctrl/Cmd+K search.
-- Each problem page has three panels: the question (original wording, new
-  examples), the answer (Intuition / Approach / Dry run / Complexity) and the
-  animation player.
+- Each problem page has the question (original wording, new examples), the
+  answer behind three hints, and the animation player. Learners can also write
+  their own Python under "Your code" and compare any two solutions side by side.
 - Solutions are real Python, executed by Pyodide in a Web Worker and traced
   with `sys.settrace`. The visualisers are picked automatically from the
   variables, so a new problem needs no animation code.
-- Progress, bookmarks and theme live in `localStorage`. No accounts, no server.
+- Progress, bookmarks, code and theme live in `localStorage` (keys start with
+  `codeflow:`, the project's earlier name, kept so nobody loses progress) and
+  can be backed up to a file. No accounts, no server.
 
 Not affiliated with LeetCode. Problems are classic algorithm challenges,
 explained in our own words. Every problem links to its LeetCode page.
@@ -183,16 +185,34 @@ Or regenerate it: `python3 pipeline/generate.py --only <slug>`.
    three levels are traced so their step counts can be compared side by side,
    and custom JSON input re-runs all of them.
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
 
-1. Set your domain and rebuild the data: `SITE_URL=https://your-domain python3 pipeline/build_index.py`, then commit.
-2. Import the repository in Vercel. The framework preset is **Vite**; the build
-   command `npm run build` and output `dist` are picked up automatically.
-3. `vercel.json` already rewrites client routes to `index.html`, keeps
-   `/data/*` as static JSON and sets cache headers.
-4. Optional: set `VITE_PYODIDE_BASE` to self-host Pyodide instead of jsDelivr.
+The site is hosted on GitHub Pages and published by
+`.github/workflows/pages.yml` on every push to `main` (or run it by hand from
+the Actions tab).
 
-Or from the CLI: `npx vercel --prod`.
+One-time setup: in the repository on GitHub open **Settings → Pages** and set
+**Source** to **GitHub Actions**. The site then appears at
+`https://<owner>.github.io/<repo>/`.
+
+What the workflow does:
+
+1. Builds with `BASE_PATH=/<repo>/` (the site lives in a sub-folder) and
+   `SITE_URL=https://<owner>.github.io/<repo>` (used for the link-preview image).
+2. Points `sitemap.xml` and `robots.txt` at that address.
+3. Runs `scripts/pages-routes.mjs`, which writes a copy of `index.html` for
+   every page in the sitemap (so `/problem/two-sum/` loads with a 200 status)
+   and `404.html` for any other address, because GitHub Pages has no
+   single-page-app fallback.
+
+Everything adapts to the repository name, so renaming the repository needs no
+code changes. To use a custom domain instead, add it under Settings → Pages and
+build with `BASE_PATH=/` and `SITE_URL=https://your-domain`.
+
+The link-preview image `public/og.png` is a screenshot of `scripts/og.html`
+at 1200 × 630.
+
+Optional: set `VITE_PYODIDE_BASE` to self-host Pyodide instead of jsDelivr.
 
 ## Release rules
 

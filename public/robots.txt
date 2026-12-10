@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://code-flow.vercel.app/sitemap.xml
+Sitemap: https://ashoknaik112233.github.io/DSA_Animation_problem_solving/sitemap.xml

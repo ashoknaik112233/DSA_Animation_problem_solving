@@ -55,13 +55,17 @@ describe('pickTopic', () => {
 });
 
 describe('parseBackup', () => {
-  const valid = { app: 'code-flow', version: 1, exportedAt: '2026-01-01', data: { 'codeflow:progress': '{}', 'other:key': 'x', 'codeflow:n': 5 } };
+  const valid = { app: 'mindora', version: 1, exportedAt: '2026-01-01', data: { 'codeflow:progress': '{}', 'other:key': 'x', 'codeflow:n': 5 } };
 
   it('accepts a backup and keeps only our own text entries', () => {
     expect(parseBackup(JSON.stringify(valid)).data).toEqual({ 'codeflow:progress': '{}' });
   });
 
-  it('rejects files that are not Code Flow backups', () => {
+  it('still accepts backups made before the rename', () => {
+    expect(parseBackup(JSON.stringify({ ...valid, app: 'code-flow' })).data).toEqual({ 'codeflow:progress': '{}' });
+  });
+
+  it('rejects files that are not Mindora backups', () => {
     expect(parseBackup('not json').error).toBeDefined();
     expect(parseBackup('{"hello":1}').error).toBeDefined();
     expect(parseBackup(JSON.stringify({ ...valid, version: 99 })).error).toMatch(/newer version/);

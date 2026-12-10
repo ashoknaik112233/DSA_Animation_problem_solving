@@ -17,10 +17,20 @@ function dropBundledFonts(): Plugin {
   };
 }
 
+/**
+ * Fills `__SITE_URL__` in index.html (the link-preview image needs a full URL).
+ * Set SITE_URL at build time, e.g. https://you.github.io/repo; empty locally.
+ */
+function siteUrl(): Plugin {
+  const url = (process.env.SITE_URL ?? '').replace(/\/$/, '');
+  return { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', url) };
+}
+
 // `--mode preview-bundle` builds a self-contained copy with relative paths.
+// BASE_PATH serves the site from a sub-folder, e.g. /repo/ on GitHub Pages.
 export default defineConfig(({ mode }) => ({
-  base: mode === 'preview-bundle' ? './' : '/',
-  plugins: mode === 'preview-bundle' ? [dropBundledFonts(), react()] : [react()],
+  base: mode === 'preview-bundle' ? './' : process.env.BASE_PATH || '/',
+  plugins: mode === 'preview-bundle' ? [dropBundledFonts(), siteUrl(), react()] : [siteUrl(), react()],
   worker: { format: 'es' },
   test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
   build: {

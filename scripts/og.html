@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  Source of public/og.png, the 1200 × 630 link-preview image.
+  To regenerate, open this file in a browser at 1200 × 630 (or with Playwright)
+  from the repository root and save a screenshot as public/og.png.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        position: relative;
+        overflow: hidden;
+        background: #070a14;
+        color: #e8ecf8;
+        font-family: 'Inter', sans-serif;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 60% 55% at 12% 0%, rgba(157, 124, 255, 0.28), transparent 70%),
+          radial-gradient(ellipse 45% 45% at 95% 15%, rgba(34, 211, 238, 0.18), transparent 70%),
+          linear-gradient(rgba(34, 42, 68, 0.55) 1px, transparent 1px) 0 0 / 48px 48px,
+          linear-gradient(90deg, rgba(34, 42, 68, 0.55) 1px, transparent 1px) 0 0 / 48px 48px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.2) 100%);
+      }
+      .wrap { position: relative; padding: 78px 88px; height: 100%; display: flex; flex-direction: column; }
+      .brand { display: flex; align-items: center; gap: 16px; }
+      .brand span { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+      .tag {
+        margin-top: 64px;
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border: 1px solid #222a44;
+        border-radius: 999px;
+        background: rgba(13, 18, 33, 0.8);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 18px;
+        color: #8a94b2;
+      }
+      .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+      h1 { margin-top: 26px; font-size: 84px; font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
+      .grad { background: linear-gradient(90deg, #9d7cff, #22d3ee); -webkit-background-clip: text; color: transparent; }
+      .foot { margin-top: auto; display: flex; align-items: center; gap: 18px; font-size: 22px; color: #8a94b2; }
+      .lvl { display: flex; align-items: center; gap: 10px; color: #e8ecf8; font-weight: 600; }
+      .lvl i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; color: #fff; font-family: 'JetBrains Mono', monospace; }
+      .line { width: 46px; height: 3px; border-radius: 2px; background: #222a44; }
+    </style>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="1" y="1" width="62" height="62" rx="16" fill="#151b2f" stroke="#222a44" stroke-width="2" />
+          <path d="M14 44 C 24 44, 24 20, 32 20 S 40 44, 50 44" fill="none" stroke="#e8ecf8" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" />
+          <circle cx="14" cy="44" r="6" fill="#fb5c7c" />
+          <circle cx="32" cy="20" r="6" fill="#fbbf24" />
+          <circle cx="50" cy="44" r="6" fill="#60a5fa" />
+        </svg>
+        <span>Mindora</span>
+      </div>
+      <p class="tag">
+        <span class="dot" style="background: #fb5c7c"></span><span class="dot" style="background: #fbbf24"></span><span class="dot" style="background: #60a5fa"></span>
+        150 classic problems · animated in your browser
+      </p>
+      <h1>Watch algorithms <span class="grad">think</span>,<br />line by line.</h1>
+      <div class="foot">
+        <span class="lvl"><i style="background: #fb5c7c">1</i>Brute</span>
+        <span class="line"></span>
+        <span class="lvl"><i style="background: #fbbf24">2</i>Better</span>
+        <span class="line"></span>
+        <span class="lvl"><i style="background: #60a5fa">3</i>Optimal</span>
+      </div>
+    </div>
+  </body>
+</html>
