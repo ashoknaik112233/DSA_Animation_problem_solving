@@ -1,0 +1,16 @@
+{
+  "id": 322,
+  "title": "Coin Change",
+  "slug": "coin-change",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Unbounded knapsack (min)",
+  "leetcodeUrl": "https://leetcode.com/problems/coin-change/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo computes the fewest coins for each amount once, instead of re-exploring it on every path.",
+    "optimal": "Filling a table from 0 up to the amount avoids recursion entirely and visits each (amount, coin) pair once."
+  }
+}

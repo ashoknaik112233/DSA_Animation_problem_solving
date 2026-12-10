@@ -1,0 +1,16 @@
+{
+  "id": 213,
+  "title": "House Robber II",
+  "slug": "house-robber-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Two linear passes on a circle",
+  "leetcodeUrl": "https://leetcode.com/problems/house-robber-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Memoising each (house, first-house-taken) state solves every subproblem once.",
+    "optimal": "Breaking the circle into two straight streets (without the first house, without the last) needs only two O(1)-memory passes."
+  }
+}

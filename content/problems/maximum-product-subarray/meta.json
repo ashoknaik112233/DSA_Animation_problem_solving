@@ -1,0 +1,16 @@
+{
+  "id": 152,
+  "title": "Maximum Product Subarray",
+  "slug": "maximum-product-subarray",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Track max and min",
+  "leetcodeUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Extending the product from each start reuses the previous product instead of recomputing it from scratch.",
+    "optimal": "Tracking both the largest and the smallest product ending here handles sign flips in a single pass."
+  }
+}

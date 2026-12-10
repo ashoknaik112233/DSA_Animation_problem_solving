@@ -1,0 +1,16 @@
+{
+  "id": 300,
+  "title": "Longest Increasing Subsequence",
+  "slug": "longest-increasing-subsequence",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Patience sorting with binary search",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Storing the longest run ending at each index turns 2ⁿ subsequences into n² comparisons.",
+    "optimal": "Keeping the smallest possible tail for each length lets binary search place every number in O(log n)."
+  }
+}

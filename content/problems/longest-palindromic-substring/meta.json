@@ -1,0 +1,16 @@
+{
+  "id": 5,
+  "title": "Longest Palindromic Substring",
+  "slug": "longest-palindromic-substring",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Expand around centre",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A table of known palindromes answers each check in O(1), instead of re-reading the substring.",
+    "optimal": "Growing outwards from each of the 2n - 1 centres finds every palindrome with no table at all."
+  }
+}

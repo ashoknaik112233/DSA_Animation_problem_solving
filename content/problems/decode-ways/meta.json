@@ -1,0 +1,16 @@
+{
+  "id": 91,
+  "title": "Decode Ways",
+  "slug": "decode-ways",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "1-D DP over prefixes",
+  "leetcodeUrl": "https://leetcode.com/problems/decode-ways/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo counts the decodings of each suffix once instead of re-deriving it along every path.",
+    "optimal": "Each count depends only on the next two counts, so two variables are enough."
+  }
+}

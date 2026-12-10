@@ -1,0 +1,16 @@
+{
+  "id": 198,
+  "title": "House Robber",
+  "slug": "house-robber",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Take or skip DP",
+  "leetcodeUrl": "https://leetcode.com/problems/house-robber/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo stores the best haul from each house, so each house is decided once instead of exponentially often.",
+    "optimal": "Each decision only needs the best totals one and two houses back, so two variables replace the memo."
+  }
+}
