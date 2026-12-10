@@ -1,0 +1,16 @@
+{
+  "id": 312,
+  "title": "Burst Balloons",
+  "slug": "burst-balloons",
+  "difficulty": "Hard",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Interval DP (last to burst)",
+  "leetcodeUrl": "https://leetcode.com/problems/burst-balloons/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Memoising on the set of balloons still standing avoids recomputing the same leftovers reached in different orders.",
+    "optimal": "Choosing which balloon bursts **last** in an interval splits the problem into two independent intervals: O(n³) instead of exponential."
+  }
+}

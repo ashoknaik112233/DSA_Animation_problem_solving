@@ -1,0 +1,16 @@
+{
+  "id": 494,
+  "title": "Target Sum",
+  "slug": "target-sum",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Subset-sum counting",
+  "leetcodeUrl": "https://leetcode.com/problems/target-sum/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (index, running total) counts each state once instead of trying all 2ⁿ sign patterns.",
+    "optimal": "Choosing the plus-signed numbers is choosing a subset with sum (total + target) / 2, which a 1-D counting table solves."
+  }
+}

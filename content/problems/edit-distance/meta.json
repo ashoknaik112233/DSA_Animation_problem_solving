@@ -1,0 +1,16 @@
+{
+  "id": 72,
+  "title": "Edit Distance",
+  "slug": "edit-distance",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "2-D string DP",
+  "leetcodeUrl": "https://leetcode.com/problems/edit-distance/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (i, j) solves each pair of suffixes once instead of branching three ways at every mismatch.",
+    "optimal": "The bottom-up table only needs the previous row, so one row plus a saved diagonal value is enough."
+  }
+}

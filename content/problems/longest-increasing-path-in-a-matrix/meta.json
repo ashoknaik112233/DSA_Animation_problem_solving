@@ -1,0 +1,17 @@
+{
+  "id": 329,
+  "title": "Longest Increasing Path in a Matrix",
+  "slug": "longest-increasing-path-in-a-matrix",
+  "difficulty": "Hard",
+  "topics": [
+    "dp",
+    "graphs"
+  ],
+  "pattern": "DFS with memo / topological layers",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "Memoising the longest path from each cell means each cell is explored once, not once per path through it.",
+    "optimal": "Peeling off cells with no higher neighbour, layer by layer, finds the answer iteratively with no recursion depth."
+  }
+}

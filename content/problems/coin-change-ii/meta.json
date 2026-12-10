@@ -1,0 +1,16 @@
+{
+  "id": 518,
+  "title": "Coin Change II",
+  "slug": "coin-change-ii",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Unbounded knapsack (count)",
+  "leetcodeUrl": "https://leetcode.com/problems/coin-change-ii/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (coin index, remaining) counts each state once instead of re-exploring it.",
+    "optimal": "A 1-D table processed coin by coin counts every combination once, in order, with no recursion."
+  }
+}

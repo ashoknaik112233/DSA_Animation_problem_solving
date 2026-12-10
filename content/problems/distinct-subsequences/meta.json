@@ -1,0 +1,16 @@
+{
+  "id": 115,
+  "title": "Distinct Subsequences",
+  "slug": "distinct-subsequences",
+  "difficulty": "Hard",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "2-D string DP (count)",
+  "leetcodeUrl": "https://leetcode.com/problems/distinct-subsequences/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (i, j) counts each pair of positions once instead of re-walking the same choices.",
+    "optimal": "One row, updated from right to left, holds all the counts needed: O(len(t)) memory."
+  }
+}

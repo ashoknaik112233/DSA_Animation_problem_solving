@@ -1,0 +1,16 @@
+{
+  "id": 62,
+  "title": "Unique Paths",
+  "slug": "unique-paths",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "Grid DP / combinatorics",
+  "leetcodeUrl": "https://leetcode.com/problems/unique-paths/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A table counts the paths to each cell once instead of walking every path.",
+    "optimal": "Every path is just a choice of where the m - 1 down-moves go among m + n - 2 moves, so one binomial coefficient answers it."
+  }
+}

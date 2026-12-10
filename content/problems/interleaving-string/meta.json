@@ -1,0 +1,16 @@
+{
+  "id": 97,
+  "title": "Interleaving String",
+  "slug": "interleaving-string",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "2-D string DP",
+  "leetcodeUrl": "https://leetcode.com/problems/interleaving-string/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (i, j) stops the search from exploring the same split point again and again.",
+    "optimal": "A single row of booleans filled bottom-up holds all the information needed, with no recursion."
+  }
+}

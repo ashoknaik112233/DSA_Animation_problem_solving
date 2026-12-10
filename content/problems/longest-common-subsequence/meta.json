@@ -1,0 +1,16 @@
+{
+  "id": 1143,
+  "title": "Longest Common Subsequence",
+  "slug": "longest-common-subsequence",
+  "difficulty": "Medium",
+  "topics": [
+    "dp"
+  ],
+  "pattern": "2-D string DP",
+  "leetcodeUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+  "hasAnimation": true,
+  "whyFaster": {
+    "better": "A memo on (i, j) solves each pair of suffixes once instead of branching exponentially.",
+    "optimal": "The table only ever looks one row back, so a single row (plus one saved value) replaces it."
+  }
+}
