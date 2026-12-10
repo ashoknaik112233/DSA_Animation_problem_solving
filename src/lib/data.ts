@@ -4,6 +4,8 @@ import type { LevelKey, Notes, ProblemContent, ProblemMeta, ProblemSummary, Topi
 const BASE = `${import.meta.env.BASE_URL}data`;
 // Hosts that refuse to serve .py files get the solutions as .py.txt instead.
 const PY_EXT = (import.meta.env.VITE_PY_EXT as string | undefined) || '.py';
+// The preview build packs each problem's files into one data/problems/<slug>.json.
+const PACKED = import.meta.env.VITE_PACKED_PROBLEMS === '1';
 
 async function getJSON<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -40,6 +42,11 @@ const problemCache = new Map<string, Promise<ProblemContent>>();
 
 export function loadProblem(slug: string): Promise<ProblemContent> {
   let p = problemCache.get(slug);
+  if (!p && PACKED) {
+    p = getJSON<ProblemContent>(`${BASE}/problems/${encodeURIComponent(slug)}.json`);
+    p.catch(() => problemCache.delete(slug));
+    problemCache.set(slug, p);
+  }
   if (!p) {
     const dir = `${BASE}/problems/${encodeURIComponent(slug)}`;
     const level = (l: LevelKey) => getText(`${dir}/${l}${PY_EXT}`);

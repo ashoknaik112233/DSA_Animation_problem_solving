@@ -1,7 +1,7 @@
 // Finishes the self-contained preview build (a single-folder copy of the site
-// that runs inside a sandboxed frame): relative icon links, .py.txt solutions, Google Fonts in
+// that runs inside a sandboxed frame): relative icon links, one packed JSON file per problem, Google Fonts in
 // place of bundled font files, and a search description.
-import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const indexPath = join('dist-preview', 'index.html');
@@ -20,11 +20,21 @@ if (!html.includes('claude:search')) {
   );
 }
 writeFileSync(indexPath, html);
-// Solutions ship as .py.txt: some static hosts refuse the .py type.
+// Each problem's files are packed into one JSON file (data/problems/<slug>.json),
+// so the preview uploads ~150 files instead of ~900.
 const problems = join('dist-preview', 'data', 'problems');
 for (const slug of readdirSync(problems)) {
-  for (const f of readdirSync(join(problems, slug))) {
-    if (f.endsWith('.py')) renameSync(join(problems, slug, f), join(problems, slug, `${f}.txt`));
-  }
+  const dir = join(problems, slug);
+  const read = (f) => readFileSync(join(dir, f), 'utf8');
+  const notesFile = join(dir, 'notes.json');
+  const packed = {
+    meta: JSON.parse(read('meta.json')),
+    question: read('question.md'),
+    answer: read('answer.md'),
+    code: { brute: read('brute.py'), better: read('better.py'), optimal: read('optimal.py') },
+    notes: existsSync(notesFile) ? JSON.parse(read('notes.json')) : {},
+  };
+  writeFileSync(join(problems, `${slug}.json`), JSON.stringify(packed));
+  rmSync(dir, { recursive: true });
 }
 console.log('preview bundle ready in dist-preview');
