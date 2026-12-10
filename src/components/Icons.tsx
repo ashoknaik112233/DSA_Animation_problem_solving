@@ -70,3 +70,6 @@ export const EyeIcon = ({ size, ...p }: P) => (
 export const PanelIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></svg>
 );
+export const CompareIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><rect x="3" y="4" width="7.5" height="16" rx="1.5" /><rect x="13.5" y="4" width="7.5" height="16" rx="1.5" /></svg>
+);

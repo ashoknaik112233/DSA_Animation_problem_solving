@@ -36,6 +36,17 @@ interface Props {
   footer?: React.ReactNode;
 }
 
+/** How many times each line has run up to (and including) step `index`. */
+export function lineHits(steps: TraceResult['steps'], index: number) {
+  const m = new Map<number, number>();
+  for (let i = 0; i <= index && i < steps.length; i++) {
+    const s = steps[i];
+    if (s.event === 'call' || (s.event === 'return' && i > 0 && steps[i - 1].event === 'line' && steps[i - 1].line === s.line && steps[i - 1].frame === s.frame)) continue;
+    m.set(s.line, (m.get(s.line) ?? 0) + 1);
+  }
+  return m;
+}
+
 export function Player({ code, level, trace, traceKey, notes, autoplay = true, wide = false, onComplete, footer }: Props) {
   const steps = trace.steps;
   const lines = useMemo(() => code.split('\n'), [code]);
@@ -44,15 +55,7 @@ export function Player({ code, level, trace, traceKey, notes, autoplay = true, w
   const { index } = player;
   const step = steps[index];
 
-  const hits = useMemo(() => {
-    const m = new Map<number, number>();
-    for (let i = 0; i <= index && i < steps.length; i++) {
-      const s = steps[i];
-      if (s.event === 'call' || (s.event === 'return' && i > 0 && steps[i - 1].event === 'line' && steps[i - 1].line === s.line && steps[i - 1].frame === s.frame)) continue;
-      m.set(s.line, (m.get(s.line) ?? 0) + 1);
-    }
-    return m;
-  }, [steps, index]);
+  const hits = useMemo(() => lineHits(steps, index), [steps, index]);
 
   const explanation = useMemo(() => explainStep(steps, index, lines, notes), [steps, index, lines, notes]);
   const lineText = step ? (lines[step.line - 1] ?? '').trim() : '';

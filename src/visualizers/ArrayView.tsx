@@ -27,7 +27,7 @@ export function ArrayView({ name, value, pointers, range, change, stepKey }: Pro
   return (
     <Panel name={name} meta={meta} changed={Boolean(change)}>
       <div className="overflow-x-auto pb-1">
-        <div className="inline-flex gap-1.5" style={{ paddingTop: maxStack ? maxStack * 22 + 4 : 0 }} role="list">
+        <div className="inline-flex gap-1 sm:gap-1.5" style={{ paddingTop: maxStack ? maxStack * 22 + 4 : 0 }} role="list">
           {items.map((item, i) => {
             const inRange = range !== null && i >= range[0] && i <= range[1];
             const ptrs = byIndex.get(i) ?? [];
@@ -47,7 +47,7 @@ export function ArrayView({ name, value, pointers, range, change, stepKey }: Pro
                 </div>
                 <div
                   key={changed.has(i) ? `c-${stepKey}` : 'same'}
-                  className={`flex h-10 min-w-[40px] items-center justify-center rounded-xl border px-2 font-mono text-sm transition-colors ${
+                  className={`flex h-9 min-w-[34px] items-center justify-center rounded-lg border px-1.5 font-mono text-[13px] transition-colors sm:h-10 sm:min-w-[40px] sm:rounded-xl sm:px-2 sm:text-sm ${
                     changed.has(i) ? 'animate-flash border-brand' : inRange ? 'border-brand/60 bg-brand/10' : 'border-line bg-surface'
                   }`}
                 >

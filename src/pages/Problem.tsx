@@ -3,7 +3,8 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimationPanel } from '../components/AnimationPanel';
 import { AnswerPanel } from '../components/AnswerPanel';
 import { DifficultyDot } from '../components/Difficulty';
-import { BookmarkIcon, CheckIcon, ExternalIcon, EyeIcon, LockIcon } from '../components/Icons';
+import { BookmarkIcon, CheckIcon, ExternalIcon, LockIcon } from '../components/Icons';
+import { HintLadder } from '../components/HintLadder';
 import { QuestionMarkdown } from '../components/Markdown';
 import { TopicDrawerButton, TopicRail } from '../components/TopicSidebar';
 import { PageTransition } from '../components/PageTransition';
@@ -12,6 +13,7 @@ import { useIndex } from '../hooks/useIndex';
 import { useProgress } from '../hooks/useProgress';
 import { loadProblem } from '../lib/data';
 import { isSolved, progressStore } from '../lib/progress';
+import { reportProblemUrl } from '../lib/site';
 import { pickTopic, rememberTopic } from '../lib/topicContext';
 import type { ProblemContent, Topic } from '../lib/types';
 import NotFound from './NotFound';
@@ -36,6 +38,8 @@ export default function Problem() {
   const [wide, setWide] = useState(false);
   const [sideTab, setSideTab] = useState<SideTab>('question');
   const [revealed, setRevealed] = useState(false);
+  // Below xl the panels stack; this switch shows one at a time.
+  const [mobileView, setMobileView] = useState<'question' | 'animation'>('question');
   const summary = problems.find((p) => p.slug === slug);
   const [search] = useSearchParams();
   const topicParam = search.get('topic');
@@ -56,6 +60,7 @@ export default function Problem() {
     setContent(null);
     setSideTab('question');
     setRevealed(false);
+    setMobileView('question');
     setFailed(false);
     loadProblem(slug)
       .then((c) => {
@@ -125,12 +130,27 @@ export default function Problem() {
 
   return (
     <PageTransition className="shell-full flex flex-col pb-8 pt-3 xl:h-[calc(100vh-4rem)] xl:pb-4 xl:pt-4">
-      {/* Small screens have no rail: this button opens the station's problem list. */}
-      {station && (
-        <div className="mb-3 flex shrink-0 xl:hidden">
-          <TopicDrawerButton topic={station} station={stationNumber} problems={problems} progress={progress} currentSlug={meta.slug} />
+      {/* Small screens: the station's problem list, and a switch between the question and the animation. */}
+      <div className="sticky top-16 z-20 -mx-3 mb-3 flex shrink-0 items-center gap-2 bg-bg/85 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4 xl:hidden">
+        {station && <TopicDrawerButton topic={station} station={stationNumber} problems={problems} progress={progress} currentSlug={meta.slug} />}
+        <div role="tablist" aria-label="Show" className="ml-auto flex gap-1 rounded-lg bg-surface2 p-0.5">
+          {(['question', 'animation'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={mobileView === v}
+              onClick={() => {
+                setMobileView(v);
+                window.scrollTo({ top: 0 });
+              }}
+              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${mobileView === v ? 'bg-surface text-ink shadow-soft' : 'text-muted hover:text-ink'}`}
+            >
+              {v === 'question' ? 'Question' : 'Animation'}
+            </button>
+          ))}
         </div>
-      )}
+      </div>
       <div
         className={`grid gap-4 xl:min-h-0 xl:flex-1 ${
           wide ? 'xl:grid-cols-[64px_minmax(0,1fr)]' : 'xl:grid-cols-[64px_minmax(300px,27%)_minmax(0,1fr)]'
@@ -138,7 +158,7 @@ export default function Problem() {
       >
         {station && <TopicRail topic={station} station={stationNumber} problems={problems} progress={progress} currentSlug={meta.slug} />}
         {!wide && (
-          <aside className="card flex min-w-0 flex-col xl:min-h-0 xl:overflow-hidden" aria-label="Question and answer">
+          <aside className={`card min-w-0 flex-col xl:flex xl:min-h-0 xl:overflow-hidden ${mobileView === 'question' ? 'flex' : 'hidden'}`} aria-label="Question and answer">
             <div className="shrink-0 border-b border-line p-2">
               <div role="tablist" aria-label="Problem" className="flex gap-1 rounded-xl bg-surface2 p-1">
                 <button type="button" role="tab" aria-selected={sideTab === 'question'} className={sideTabCls(sideTab === 'question')} onClick={() => setSideTab('question')}>
@@ -168,24 +188,17 @@ export default function Problem() {
                   <div className="mt-2">
                     <QuestionMarkdown>{content.question}</QuestionMarkdown>
                   </div>
+                  <p className="mt-6 border-t border-line pt-3 text-xs text-muted">
+                    Something wrong or unclear?{' '}
+                    <a href={reportProblemUrl(meta.id, meta.title, meta.slug)} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+                      Report it
+                    </a>
+                  </p>
                 </>
               ) : revealed ? (
                 <AnswerPanel answer={content.answer} />
               ) : (
-                <div className="flex h-full min-h-[260px] flex-col items-center justify-center gap-3 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-surface2 text-muted">
-                    <LockIcon size={22} />
-                  </span>
-                  <div>
-                    <p className="font-semibold">The answer is hidden</p>
-                    <p className="mx-auto mt-1 max-w-xs text-sm text-muted">
-                      Try the problem first, or watch the brute force run. Open the explanation when you want it.
-                    </p>
-                  </div>
-                  <button type="button" className="btn-solid" onClick={() => setRevealed(true)}>
-                    <EyeIcon size={16} /> Show answer
-                  </button>
-                </div>
+                <HintLadder key={meta.slug} answer={content.answer} pattern={meta.pattern} onReveal={() => setRevealed(true)} />
               )}
             </div>
 
@@ -214,7 +227,7 @@ export default function Problem() {
             </div>
           </aside>
         )}
-        <section className="card flex min-w-0 flex-col p-3 sm:p-4 xl:min-h-0 xl:overflow-hidden" aria-label="Animation">
+        <section className={`card min-w-0 flex-col p-3 sm:p-4 xl:flex xl:min-h-0 xl:overflow-hidden ${mobileView === 'animation' ? 'flex' : 'hidden'}`} aria-label="Animation">
           <AnimationPanel key={meta.slug} content={content} wide={wide} onToggleWide={() => setWide((w) => !w)} />
         </section>
       </div>

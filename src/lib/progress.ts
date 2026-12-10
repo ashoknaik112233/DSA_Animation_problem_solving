@@ -68,6 +68,11 @@ export const progressStore = {
   reset() {
     write({});
   },
+  /** Re-read storage (after a restore) and tell every view. */
+  reload() {
+    cache = null;
+    listeners.forEach((l) => l());
+  },
   setLast(slug: string) {
     try {
       localStorage.setItem(LAST_KEY, slug);

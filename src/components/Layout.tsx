@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { SearchIcon } from './Icons';
+import { FEEDBACK_URL, REPO_URL } from '../lib/site';
 import { Logo } from './Logo';
 import { SearchContext } from './searchContext';
 import { SearchPalette } from './SearchPalette';
@@ -76,10 +77,11 @@ export function Layout() {
         <footer className="border-t border-line/70">
           <div className="shell flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
             <p>Not affiliated with LeetCode. Problems are classic algorithm challenges, explained in our own words.</p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
               <Link to="/about" className="hover:text-ink">About</Link>
               <Link to="/problems" className="hover:text-ink">All problems</Link>
-              <span>MIT licensed</span>
+              <a href={FEEDBACK_URL} target="_blank" rel="noreferrer noopener" className="hover:text-ink">Report an issue</a>
+              <a href={REPO_URL} target="_blank" rel="noreferrer noopener" className="hover:text-ink">Source (MIT)</a>
             </div>
           </div>
         </footer>

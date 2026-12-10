@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { BackupButtons } from '../components/BackupButtons';
 import { ArrowRightIcon, SearchIcon } from '../components/Icons';
 import { PageTransition } from '../components/PageTransition';
 import { ProgressRing } from '../components/ProgressRing';
 import { Roadmap } from '../components/Roadmap';
 import { useSearch } from '../components/searchContext';
+import { preloadPython } from '../engine/preload';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useIndex } from '../hooks/useIndex';
 import { useProgress } from '../hooks/useProgress';
@@ -24,6 +27,8 @@ const steps = [
 
 export default function Home() {
   useDocumentMeta(null);
+  // Warm up the Python runtime so the first problem opens instantly.
+  useEffect(() => preloadPython(), []);
   const { problems, topics, loading, error } = useIndex();
   const progress = useProgress();
   const { open } = useSearch();
@@ -137,7 +142,10 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-xs text-muted">Progress is saved in this browser. No account needed.</p>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                <p className="text-xs text-muted">Saved in this browser. No account needed.</p>
+                <BackupButtons />
+              </div>
             </div>
           </div>
         </div>

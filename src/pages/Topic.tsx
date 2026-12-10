@@ -5,6 +5,7 @@ import { PageTransition } from '../components/PageTransition';
 import { ProblemCard } from '../components/ProblemCard';
 import { ProgressRing } from '../components/ProgressRing';
 import { StationStrip } from '../components/StationStrip';
+import { preloadPython } from '../engine/preload';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useIndex } from '../hooks/useIndex';
 import { useProgress } from '../hooks/useProgress';
@@ -22,6 +23,8 @@ export default function Topic() {
     if (slug) rememberTopic(slug);
   }, [slug]);
   const { problems, topics, loading } = useIndex();
+  // Warm up the Python runtime so the first problem opens instantly.
+  useEffect(() => preloadPython(), []);
   const progress = useProgress();
   const [show, setShow] = useState<Show>('all');
   const [diff, setDiff] = useState<Difficulty | 'all'>('all');

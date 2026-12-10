@@ -3,6 +3,7 @@ import { ArrowRightIcon } from '../components/Icons';
 import { PageTransition } from '../components/PageTransition';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useIndex } from '../hooks/useIndex';
+import { FEEDBACK_URL, REPO_URL } from '../lib/site';
 
 const levels = [
   { name: 'Brute', cls: 'text-brute', bar: 'bg-brute', text: 'The straightforward idea that works, usually by checking everything.' },
@@ -117,7 +118,7 @@ export default function About() {
             <h3 className="font-semibold">Your data stays with you</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               There are no accounts and no tracking. Your progress, bookmarks and the code you write are saved only in this browser. Clearing your browser
-              data resets them, and they do not follow you to another device.
+              data resets them. To keep them safe or move them to another browser, use Back up progress on the home page.
             </p>
           </div>
           <div className="card p-6">
@@ -125,6 +126,20 @@ export default function About() {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Every problem statement here is written in our own words, with our own examples. Each problem keeps its usual number and title and links to the
               original page, so you can practise and submit there. Code Flow is not affiliated with LeetCode.
+            </p>
+          </div>
+          <div className="card p-6 md:col-span-2">
+            <h3 className="font-semibold">Found a mistake?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              If an explanation is wrong or unclear, or you would like a problem added, please{' '}
+              <a href={FEEDBACK_URL} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+                open an issue
+              </a>
+              . Every problem page also has a "Report it" link. The code is MIT licensed and{' '}
+              <a href={REPO_URL} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+                open source
+              </a>
+              .
             </p>
           </div>
         </div>

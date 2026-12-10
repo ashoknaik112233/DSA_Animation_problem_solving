@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getEngine } from '../engine/client';
-import type { CaseInfo, LoadProgress, TraceResult } from '../engine/types';
+import { MAX_SECONDS, MAX_STEPS, type CaseInfo, type LoadProgress, type TraceResult } from '../engine/types';
 import { useProgress } from '../hooks/useProgress';
 import { progressStore } from '../lib/progress';
 import { parseComplexity } from '../lib/pyHighlight';
 import { LEVELS, LEVEL_LABEL as LEVEL_NAME, type LevelKey, type ProblemContent } from '../lib/types';
 import { buildRun, cleanMessage, editableFrom, starterCode, userCodeStore } from '../lib/userCode';
 import { CodeEditor } from './CodeEditor';
-import { CheckIcon, CloseIcon, ExpandIcon, PanelIcon, PlayIcon } from './Icons';
+import { CompareView } from './CompareView';
+import { CheckIcon, CloseIcon, CompareIcon, ExpandIcon, PanelIcon, PlayIcon } from './Icons';
 import { LevelPath } from './LevelPath';
 import { Player } from './Player';
 import { RuntimeLoader } from './RuntimeLoader';
@@ -23,6 +24,14 @@ function caseResult(t: TraceResult): CaseResult {
   if (t.error) return 'error';
   if (t.stopped) return 'stopped';
   return t.passed === false ? 'fail' : 'pass';
+}
+
+/** One line explaining a result that did not pass: what came back versus what was expected. */
+function caseDetail(t: TraceResult, expected: unknown): string | null {
+  if (t.error) return `${t.error.type}: ${cleanMessage(t.error.message)}${t.error.line ? ` (line ${t.error.line})` : ''}`;
+  if (t.stopped) return `stopped after ${t.stopped === 'steps' ? `${MAX_STEPS.toLocaleString()} steps` : `${MAX_SECONDS} seconds`}: is there a loop that never ends?`;
+  if (t.passed === false) return `got ${pretty(t.output)}, expected ${pretty(expected)}`;
+  return null;
 }
 
 const RESULT_STYLE: Record<CaseResult, string> = {
@@ -86,11 +95,14 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
 
   // "Your code": the learner's own solution.
   const [mine, setMine] = useState(false);
+  // Two solutions side by side on one clock.
+  const [compare, setCompare] = useState(false);
   const [editing, setEditing] = useState(true);
   const [draft, setDraft] = useState<string>(() => userCodeStore.get(meta.slug) ?? '');
   const [submitted, setSubmitted] = useState<Submitted | null>(null);
   const [mineTrace, setMineTrace] = useState<TraceResult | null>(null);
   const [mineResults, setMineResults] = useState<CaseResult[]>([]);
+  const [mineDetails, setMineDetails] = useState<(string | null)[]>([]);
   const [mineError, setMineError] = useState<{ message: string; line: number | null } | null>(null);
   const [mineRunning, setMineRunning] = useState(false);
   const mineRunId = useRef(0);
@@ -160,7 +172,10 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
     handledNonce.current = submitted.nonce;
     setMineRunning(true);
     setMineError(null);
-    if (fresh) setMineResults(cases.map((): CaseResult => 'pending'));
+    if (fresh) {
+      setMineResults(cases.map((): CaseResult => 'pending'));
+      setMineDetails([]);
+    }
     (async () => {
       try {
         const t =
@@ -180,6 +195,7 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
         if (!fresh) return;
         setEditing(false);
         const results: CaseResult[] = [];
+        const details: (string | null)[] = [];
         for (let i = 0; i < cases.length; i++) {
           const r =
             selection.kind === 'case' && selection.index === i
@@ -187,7 +203,9 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
               : await engine.trace(submitted.code, { caseIndex: i, prelude: submitted.prelude });
           if (mineRunId.current !== id) return;
           results.push(caseResult(r));
+          details.push(caseDetail(r, cases[i].expected));
           setMineResults([...results, ...cases.slice(i + 1).map((): CaseResult => 'pending')]);
+          setMineDetails([...details]);
         }
       } catch (e) {
         if (mineRunId.current !== id) return;
@@ -272,6 +290,18 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
         </span>
       ))}
       {allPass && <span className="text-xs font-medium text-solved">All examples pass</span>}
+      {mineDetails.some(Boolean) && (
+        <ul className="w-full space-y-1 pt-1">
+          {mineDetails.map((d, i) =>
+            d ? (
+              <li key={i} className="flex gap-2 text-xs">
+                <span className={`shrink-0 font-semibold ${mineResults[i] === 'stopped' ? 'text-medium' : 'text-hard'}`}>Ex {i + 1}</span>
+                <span className="min-w-0 break-words font-mono text-muted">{d}</span>
+              </li>
+            ) : null,
+          )}
+        </ul>
+      )}
     </div>
   );
 
@@ -285,6 +315,7 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
               active={mine ? 'mine' : level}
               onSelect={(l) => {
                 setLevel(l);
+                setCompare(false);
                 setMine(false);
               }}
               extra={
@@ -292,7 +323,10 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
                   type="button"
                   role="tab"
                   aria-selected={mine}
-                  onClick={() => setMine(true)}
+                  onClick={() => {
+                    setMine(true);
+                    setCompare(false);
+                  }}
                   className={`flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left transition-colors ${
                     mine ? 'border-brand/60 bg-brand/10' : 'border-dashed border-line bg-surface/60 hover:bg-surface2'
                   }`}
@@ -342,6 +376,19 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
                 Custom
               </button>
             </div>
+          )}
+          {ready && cases.length > 0 && (
+            <button
+              type="button"
+              className={`inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
+                compare ? 'border-brand/60 bg-brand/10 text-ink' : 'border-line text-muted hover:bg-surface2 hover:text-ink'
+              }`}
+              onClick={() => setCompare((c) => !c)}
+              aria-pressed={compare}
+              title="Run two solutions side by side on the same input"
+            >
+              <CompareIcon size={15} /> Compare
+            </button>
           )}
           {onToggleWide && (
             <button
@@ -434,6 +481,17 @@ export function AnimationPanel({ content, wide, onToggleWide }: { content: Probl
 
       {!ready ? (
         <RuntimeLoader progress={loadState} onRetry={start} />
+      ) : compare ? (
+        <CompareView
+          key={`cmp-${inputKey}-${submitted?.nonce ?? 0}`}
+          resetKey={inputKey}
+          sides={{
+            ...Object.fromEntries(
+              LEVELS.filter((l) => traces[l]).map((l) => [l, { tone: l, code: code[l], trace: traces[l] as TraceResult, notes: notes[l] }]),
+            ),
+            ...(mineTrace && submitted ? { mine: { tone: 'mine' as const, code: submitted.code, trace: mineTrace } } : {}),
+          }}
+        />
       ) : mine && (editing || !mineTrace || !submitted) ? (
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] xl:min-h-0 xl:flex-1">
           <div className="flex min-w-0 flex-col gap-2 xl:min-h-0">
