@@ -1,8 +1,8 @@
 {
-  "name": "mindora",
+  "name": "vizorax",
   "private": true,
   "version": "1.0.0",
-  "description": "Mindora — classic algorithm problems explained in our own words, with every solution animated line by line.",
+  "description": "VizoraX — classic algorithm problems explained in our own words, with every solution animated line by line.",
   "license": "MIT",
   "type": "module",
   "scripts": {

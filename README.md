@@ -1,4 +1,4 @@
-# Mindora
+# VizoraX
 
 Classic algorithm problems, explained in our own words, with every solution
 (**Brute → Better → Optimal**) run and animated line by line in the browser.
@@ -185,34 +185,37 @@ Or regenerate it: `python3 pipeline/generate.py --only <slug>`.
    three levels are traced so their step counts can be compared side by side,
    and custom JSON input re-runs all of them.
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
 
-The site is hosted on GitHub Pages and published by
-`.github/workflows/pages.yml` on every push to `main` (or run it by hand from
-the Actions tab).
+The site is hosted on Vercel at **https://vizorax.vercel.app**.
 
-One-time setup: in the repository on GitHub open **Settings → Pages** and set
-**Source** to **GitHub Actions**. The site then appears at
-`https://<owner>.github.io/<repo>/`.
+1. Sign in at vercel.com with GitHub (free Hobby plan) and choose
+   **Add New → Project**, then import this repository.
+2. Name the project `vizorax` and click **Deploy**. The framework preset
+   (Vite), build command and `dist` output come from `vercel.json`.
+3. After that, every push to `main` deploys the live site and every pull
+   request gets its own preview link.
 
-What the workflow does:
+`vercel.json` sends every page address to `index.html` (single-page app),
+keeps `/data/*` as static files and sets cache headers. The link-preview image
+URL uses Vercel's production address automatically (`VERCEL_PROJECT_PRODUCTION_URL`);
+set `SITE_URL` to override it, for example with a custom domain. The sitemap
+address is set with `SITE_URL=… python3 pipeline/build_index.py`.
 
-1. Builds with `BASE_PATH=/<repo>/` (the site lives in a sub-folder) and
-   `SITE_URL=https://<owner>.github.io/<repo>` (used for the link-preview image).
-2. Points `sitemap.xml` and `robots.txt` at that address.
-3. Runs `scripts/pages-routes.mjs`, which writes a copy of `index.html` for
-   every page in the sitemap (so `/problem/two-sum/` loads with a 200 status)
-   and `404.html` for any other address, because GitHub Pages has no
-   single-page-app fallback.
+Optional: set `VITE_PYODIDE_BASE` to self-host Pyodide instead of jsDelivr.
 
-Everything adapts to the repository name, so renaming the repository needs no
-code changes. To use a custom domain instead, add it under Settings → Pages and
-build with `BASE_PATH=/` and `SITE_URL=https://your-domain`.
+### Backup host: GitHub Pages
+
+`.github/workflows/pages.yml` can publish the same site to
+`https://<owner>.github.io/<repo>/`. It only runs when started by hand from the
+Actions tab (after setting **Settings → Pages → Source** to **GitHub Actions**).
+It builds with `BASE_PATH=/<repo>/`, points the sitemap at that address and
+runs `scripts/pages-routes.mjs`, which writes a copy of `index.html` for every
+sitemap page plus `404.html`, because GitHub Pages has no single-page-app
+fallback.
 
 The link-preview image `public/og.png` is a screenshot of `scripts/og.html`
 at 1200 × 630.
-
-Optional: set `VITE_PYODIDE_BASE` to self-host Pyodide instead of jsDelivr.
 
 ## Release rules
 

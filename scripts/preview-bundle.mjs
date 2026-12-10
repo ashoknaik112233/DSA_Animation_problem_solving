@@ -16,7 +16,7 @@ if (!html.includes('fonts.googleapis.com')) {
 if (!html.includes('claude:search')) {
   html = html.replace(
     '</title>',
-    '</title>\n    <meta name="claude:search" content="Mindora, an animated algorithm practice site. Browse a roadmap of classic coding interview problems, read original explanations, and watch brute, better and optimal Python solutions run step by step with arrays, pointers, hash maps and stacks drawn live. Dark and light themes." />',
+    '</title>\n    <meta name="claude:search" content="VizoraX, an animated algorithm practice site. Browse a roadmap of classic coding interview problems, read original explanations, and watch brute, better and optimal Python solutions run step by step with arrays, pointers, hash maps and stacks drawn live. Dark and light themes." />',
   );
 }
 writeFileSync(indexPath, html);

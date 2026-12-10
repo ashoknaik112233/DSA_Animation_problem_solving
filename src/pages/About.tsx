@@ -41,7 +41,7 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title: string;
 }
 
 export default function About() {
-  useDocumentMeta('About', 'What Mindora is, how the line-by-line animations work, and how your data is kept.');
+  useDocumentMeta('About', 'What VizoraX is, how the line-by-line animations work, and how your data is kept.');
   const { problems, topics } = useIndex();
 
   const facts = [
@@ -61,7 +61,7 @@ export default function About() {
             Learn algorithms by <span className="text-gradient">watching them run</span>.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Mindora is a free learning site for the classic problems that come up in coding interviews. Instead of reading a finished solution, you
+            VizoraX is a free learning site for the classic problems that come up in coding interviews. Instead of reading a finished solution, you
             watch it run: every line, every variable, every pointer move. You see how a slow idea turns into a fast one.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function About() {
             <h3 className="font-semibold">Written in our own words</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Every problem statement here is written in our own words, with our own examples. Each problem keeps its usual number and title and links to the
-              original page, so you can practise and submit there. Mindora is not affiliated with LeetCode.
+              original page, so you can practise and submit there. VizoraX is not affiliated with LeetCode.
             </p>
           </div>
           <div className="card p-6 md:col-span-2">

@@ -1,4 +1,4 @@
-"""Shared paths and helpers for the Mindora content pipeline."""
+"""Shared paths and helpers for the VizoraX content pipeline."""
 
 from __future__ import annotations
 

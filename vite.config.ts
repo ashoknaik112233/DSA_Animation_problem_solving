@@ -19,10 +19,12 @@ function dropBundledFonts(): Plugin {
 
 /**
  * Fills `__SITE_URL__` in index.html (the link-preview image needs a full URL).
- * Set SITE_URL at build time, e.g. https://you.github.io/repo; empty locally.
+ * Uses SITE_URL if set, else Vercel's production address (set automatically on
+ * Vercel builds), else nothing (local builds).
  */
 function siteUrl(): Plugin {
-  const url = (process.env.SITE_URL ?? '').replace(/\/$/, '');
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = (process.env.SITE_URL ?? (vercel ? `https://${vercel}` : '')).replace(/\/$/, '');
   return { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', url) };
 }
 

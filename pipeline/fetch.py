@@ -58,7 +58,7 @@ def make_session() -> requests.Session:
     s = requests.Session()
     s.headers.update(
         {
-            "User-Agent": "mindora-content-pipeline/1.0 (educational, low-rate)",
+            "User-Agent": "vizorax-content-pipeline/1.0 (educational, low-rate)",
             "Accept": "application/json",
             "Referer": "https://leetcode.com/problemset/",
         }

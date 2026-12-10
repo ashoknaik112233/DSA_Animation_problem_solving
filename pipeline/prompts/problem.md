@@ -1,4 +1,4 @@
-Write the Mindora content for problem #{id} "{title}" ({difficulty}).
+Write the VizoraX content for problem #{id} "{title}" ({difficulty}).
 
 Original topic tags: {tags}
 Hints from the original (reference only): {hints}

@@ -1,8 +1,8 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (backup)
 
+# The site is hosted on Vercel. This is a backup host: run it by hand from the
+# Actions tab after setting Settings -> Pages -> Source to "GitHub Actions".
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -49,8 +49,9 @@ jobs:
         env:
           SITE_URL: ${{ steps.site.outputs.url }}
         run: |
-          # Point the sitemap at this repository's address.
-          sed -i "s#https://ashoknaik112233.github.io/DSA_Animation_problem_solving#${SITE_URL}#g" dist/sitemap.xml dist/robots.txt
+          # Point the sitemap at this address instead of the main (Vercel) one.
+          main_url="$(grep -m1 -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed -E 's#</?loc>##g; s#/$##')"
+          sed -i "s#${main_url}#${SITE_URL}#g" dist/sitemap.xml dist/robots.txt
           # GitHub Pages has no SPA fallback: write a copy of the app for every
           # sitemap page (real 200s), plus 404.html for any other address.
           node scripts/pages-routes.mjs dist "$SITE_URL"

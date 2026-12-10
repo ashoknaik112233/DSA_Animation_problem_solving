@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE = 'Mindora';
+const SITE = 'VizoraX';
 const DEFAULT_DESC =
   'Classic algorithm problems explained in our own words, each with brute, better and optimal solutions animated line by line in your browser.';
 

@@ -43,7 +43,7 @@ DIFF_ORDER = {"Easy": 0, "Medium": 1, "Hard": 2}
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--site-url", default=os.environ.get("SITE_URL", "https://ashoknaik112233.github.io/DSA_Animation_problem_solving"))
+    ap.add_argument("--site-url", default=os.environ.get("SITE_URL", "https://vizorax.vercel.app"))
     args = ap.parse_args()
     site = args.site_url.rstrip("/")
 

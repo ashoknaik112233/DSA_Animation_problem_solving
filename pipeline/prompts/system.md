@@ -1,4 +1,4 @@
-You write content for **Mindora**, an independent learning site where every
+You write content for **VizoraX**, an independent learning site where every
 classic algorithm problem is explained in our own words and every solution is
 animated line by line in the browser.
 

@@ -14,10 +14,10 @@ export function LogoMark({ size = 32 }: { size?: number }) {
 
 export function Logo() {
   return (
-    <Link to="/" className="flex min-h-[44px] items-center gap-2.5 rounded-xl pr-2 font-semibold tracking-tight" aria-label="Mindora home">
+    <Link to="/" className="flex min-h-[44px] items-center gap-2.5 rounded-xl pr-2 font-semibold tracking-tight" aria-label="VizoraX home">
       <LogoMark />
       <span className="text-lg">
-        Mindora
+        Vizora<span className="text-gradient">X</span>
       </span>
     </Link>
   );
